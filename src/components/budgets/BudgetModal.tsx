@@ -98,8 +98,8 @@ export function BudgetModal({
             </span>
             <input
               type="number"
-              step="1"
-              min="1"
+              step="0.01"
+              min="0.01"
               placeholder="e.g. 3000"
               {...register('amount', { valueAsNumber: true })}
               className={`w-full pl-14 pr-4 py-2.5 bg-[#F5F3ED]/70 border rounded-xl text-[#202B29] text-lg font-bold focus:outline-hidden focus:ring-2 focus:ring-[#23866B] focus:bg-white transition-all ${

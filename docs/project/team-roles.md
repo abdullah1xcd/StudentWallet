@@ -8,10 +8,10 @@
 **Lab group / section:** g2/1  
 **Team size:** 4
 
-| Role | Member | Student ID | GitHub username | Responsibilities |
+| Original role | Member | Student ID | GitHub username | Responsibilities |
 |---|---|---:|---|---|
-| Product Owner (PO) | Abdullah Haroon | 192300300 | abdullah1xcd | Owns product vision and backlog order; writes acceptance criteria; accepts or rejects stories in Sprint Reviews. |
-| Scrum Master (SM) | Hazem Youssef | 192300377 | Hazemmy | Facilitates Scrum ceremonies; maintains Jira; helps remove blockers; facilitates retrospectives. |
+| Product Owner (original) | Abdullah Haroon | 192300300 | abdullah1xcd | Owns product vision and backlog order; writes acceptance criteria; accepts or rejects stories in Sprint Reviews. |
+| Scrum Master (original) | Hazem Youssef | 192300377 | Hazemmy | Facilitates Scrum ceremonies; maintains Jira; helps remove blockers; facilitates retrospectives. |
 | Developer | Mostafa Nabhan | 192300318 | mostafanabhan | Designs, implements, tests, and integrates features. |
 | Developer | Fady Atef | 192300317 | fadyateff | Designs, implements, tests, and integrates features. |
 
@@ -19,14 +19,18 @@
 
 All four members, including the PO and SM, contribute to development, testing, code review, and pull-request integration.
 
-## Role rotation
+## Sprint 3 role rotation — awaiting team confirmation
 
-At the start of Sprint 3, the PO and SM responsibilities must rotate to two different team members. Record the replacement role holders and the date of the change here after the team agrees:
+The Sprint 3 Jira goal requires the Product Owner and Scrum Master responsibilities to rotate to two different team members.
 
 - New Product Owner:
 - New Scrum Master:
-- Rotation date:
+- Rotation effective date:
+- Team members present / confirmation evidence:
+- Jira updates completed:
 
-## Sprint 1 story ownership
+**Status:** Replacement role holders and rotation date have not been supplied or verified. The original roles above are historical assignments, not proof of the Sprint 3 role holders. Do not infer the new roles from GitHub activity or seniority.
 
-The four Sprint 1 stories are listed in `sprint-1-planning.md`. Record actual owners after Sprint Planning and update the corresponding Jira assignees. Do not infer ownership from Scrum roles.
+## Story ownership
+
+Record actual owners only after the team confirms responsibility and update the corresponding Jira assignees. Do not infer story ownership from Scrum roles or commit activity alone.

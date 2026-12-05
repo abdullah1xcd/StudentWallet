@@ -70,7 +70,9 @@ Use Start / Stop / Continue:
 - Stop: one ineffective practice to remove.
 - Continue: one useful practice to retain.
 
-For each action, record an owner, due date, and measurable verification. The Sprint 4 retrospective file is a template; do not say the meeting occurred until real attendees and outcomes are recorded.
+For each action, record an owner, due date, and measurable verification.
+
+**StudentWallet evidence status:** The project owner confirmed that the Sprint 4 retrospective meeting took place on 2026-12-06. The meeting date, facilitator, attendee list, actual discussion notes, decisions, and action owners have not yet been supplied. Jira schedules Sprint 4 for 13–19 December 2026, so the team must reconcile whether the retrospective was held early or whether the Jira sprint schedule/label is incorrect. Do not invent minutes or claim that the date discrepancy is resolved.
 
 ## Q7 — User feedback and product changes
 
@@ -86,11 +88,13 @@ Explain how genuine observations will be grouped, converted into backlog changes
 
 CI automatically runs checks after a push or pull request. A Green Build means configured checks passed; a Red Build means one or more checks failed.
 
-Latest verified evidence:
+Latest verified evidence before the latest documentation-only updates:
 - Commit: a8f927020d9604416b73782d3186aa8a513e9654
 - GitHub Actions run: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
 - Result: completed successfully.
 - Checks included frozen Bun install, Playwright, Vitest, Cucumber, Firestore Emulator rules tests, scoped coverage, TypeScript, and Vite build.
+
+Documentation changes also trigger CI. Verify the latest run before the discussion rather than assuming it passed.
 
 If CI fails: identify the failing step, reproduce locally where possible, fix the root cause, add/update a regression test if appropriate, and rerun CI. Do not bypass a failing quality gate without documenting an approved reason.
 
@@ -176,7 +180,7 @@ The current AI log records work attributed to Abdullah on 2026-12-05. Other memb
 | Playwright | 10 public navigation/route/mobile tests |
 | Firestore Emulator | 6 security-rule integration tests |
 | Coverage | 80% threshold scoped to src/utils/calculations.ts, not whole app |
-| Latest CI | Run 47570204637 passed on commit a8f9270 |
+| Last previously verified CI | Run 47570204637 passed on commit a8f9270; check latest docs CI before discussion |
 | Jira | 24 issues inspected; all To Do and unassigned at last check |
 
 ## Final rehearsal checklist
@@ -188,4 +192,5 @@ The current AI log records work attributed to Abdullah on 2026-12-05. Other memb
 - [ ] Real participant task evidence is collected, or honestly stated as pending.
 - [ ] Jira reflects actual status and owners.
 - [ ] Sprint 3 role rotation is agreed and recorded.
-- [ ] No fictional participant, meeting, velocity, or rollback evidence is used.
+- [ ] Sprint 4 retrospective date and minutes are completed and the Jira date discrepancy is resolved.
+- [ ] No fictional participant, meeting details, velocity, or rollback evidence is used.

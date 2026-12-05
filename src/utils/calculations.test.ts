@@ -261,8 +261,10 @@ describe('StudentWallet Financial Calculations', () => {
       .toHaveLength(3);
   });
 
-  it('keeps spending below the rounded 80% threshold in the Normal state', () => {
-    expect(getBudgetStatus(2397, 3000).level).toBe('normal');
+  it('classifies thresholds using the exact ratio rather than the rounded display percentage', () => {
+    expect(getBudgetStatus(2399.5, 3000).level).toBe('normal');
     expect(getBudgetStatus(2400, 3000).level).toBe('warning');
+    expect(getBudgetStatus(2999.5, 3000).level).toBe('warning');
+    expect(getBudgetStatus(3000, 3000).level).toBe('exceeded');
   });
 });

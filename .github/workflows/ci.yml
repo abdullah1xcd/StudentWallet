@@ -26,7 +26,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Install temporary Firestore test tooling
-        run: bun add --no-save @firebase/rules-unit-testing firebase-tools
+        run: bun add --no-save @firebase/rules-unit-testing firebase-tools @vitest/coverage-v8@5.1.0
 
       - name: Run unit tests
         run: bun run test
@@ -39,6 +39,9 @@ jobs:
 
       - name: Run Firestore Emulator security-rule integration tests
         run: bun run test:rules
+
+      - name: Enforce 80% financial-calculation coverage threshold
+        run: bun run test:coverage
 
       - name: Run TypeScript check
         run: bun run lint

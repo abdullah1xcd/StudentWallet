@@ -31,6 +31,9 @@ jobs:
       - name: Run unit tests
         run: bun run test
 
+      - name: Run Cucumber acceptance scenarios
+        run: bun run test:cucumber
+
       - name: Set up Java for Firebase Emulator
         uses: actions/setup-java@v4
         with:

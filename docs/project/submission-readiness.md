@@ -7,11 +7,14 @@ This checklist records repository evidence available on 2026-12-05. It is a stat
 - [x] Public GitHub repository and deployed Vercel application are present.
 - [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] CI passed for auth error-handling commit `32aaed0`; the latest user-feedback documentation commit `cbbf534` also has a successful push workflow (run 47567148208).
+- [x] Latest CI run 47569466083 passed after adding Cucumber, Firestore Emulator, and scoped coverage checks.
 - [x] Vercel reported a successful deployment for `32aaed0`.
 - [x] Reviewed Week 5 quality PR #2 was merged to `main` as `928afc4`.
 - [x] Superseded authentication PR #1 was closed with an explanation. Its older login-page variant was not merged because it would overwrite the current Google-only login flow; useful auth-state handling was applied to `main`.
 - [x] Automated testing scope and limitations are documented.
+- [x] Six real Firestore Emulator security-rule integration tests were added and merged via PR #3.
+- [x] Five Cucumber scenarios (26 steps) now execute against the production financial calculation functions and scenario state.
+- [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the local V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is module-scoped, not whole-app coverage.
 - [x] User-testing procedure is documented.
 - [x] Three fictional reviews are stored separately as demo-only content and are not treated as real feedback.
 - [x] Four Firebase Authentication account records were supplied by the project owner, with creation and last-sign-in dates. The owner identified them as Google sign-ins; the supplied excerpt did not show the provider column, so this attribution is owner-reported.
@@ -31,7 +34,7 @@ This checklist records repository evidence available on 2026-12-05. It is a stat
 
 ### Scrum process and Jira
 
-Jira was checked on 2026-12-05. The project contains 23 issues: 4 Epics, 15 Stories, and 4 Tasks. At the last inspection all 23 were `To Do` and unassigned. Sprint 0, Sprint 1, and Sprint 2 were still marked `Future` despite their scheduled end dates having passed. Sprint 3 and Sprint 4 were also marked `Future`, consistent with their scheduled dates at the time of that inspection.
+Jira was checked on 2026-12-05. The project now contains 24 issues: 5 Epics, 15 Stories, and 4 Tasks. Authentication story SW-5 and SW-6 were moved under new Epic SW-24. All inspected issues remain `To Do`; no assignees were set because actual ownership was not confirmed. Sprint 0, Sprint 1, and Sprint 2 were still marked `Future` despite their scheduled end dates having passed. Sprint 3 and Sprint 4 were also marked `Future`, consistent with their scheduled dates at the time of that inspection.
 
 - [ ] Team reviews every Jira issue and records the real status.
 - [ ] Team assigns actual owners; no ownership is inferred from job titles or commits.
@@ -55,16 +58,16 @@ Do not bulk-transition Jira issues to Done based only on the presence of applica
 
 Current automated checks are not full UI or backend integration coverage.
 
-- [ ] Add a real Cucumber/Gherkin runner and step definitions if required by the course rubric. Existing `.feature` files are specifications; five domain checks currently run under Vitest.
-- [ ] Configure Firebase Emulator and run actual Firestore rules integration tests. Current rules tests are static source-contract checks.
-- [ ] Add browser/UI tests if required by the rubric.
-- [ ] Add a compatible Vitest coverage provider, regenerate `bun.lock`, and enforce the required coverage threshold only after CI reports it.
+- [x] Add an executable Cucumber/Gherkin runner and step definitions for the five existing feature scenarios (26 passing steps). These are domain-level checks, not browser automation.
+- [x] Configure Firebase Emulator and run six actual Firestore rules integration tests. Static source-contract checks remain as separate tests.
+- [ ] Add and run browser/UI end-to-end tests; browser automation was not successfully executed in the available isolated environment.
+- [x] Add V8 coverage reporting and enforce an 80% threshold for statements, branches, functions, and lines in `src/utils/calculations.ts`. Coverage is intentionally not represented as whole-app coverage.
 
 ### Release
 
-- [ ] Complete participant task testing and team review requirements.
+- [ ] Complete participant task testing (three participants with task outcomes) and team review requirements.
 - [ ] Resolve the Jira and sprint evidence above.
-- [ ] Run final smoke tests against the production deployment.
+- [ ] Run final manual smoke tests against the production deployment and verify key authenticated workflows.
 - [ ] Obtain team approval before creating the `v1.0` tag/release.
 
 ## Evidence links
@@ -73,6 +76,9 @@ Current automated checks are not full UI or backend integration coverage.
 - Production application: https://student-wallet-seven.vercel.app/
 - Latest feedback documentation CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47567148208
 - Merged Week 5 PR: https://github.com/abdullah1xcd/StudentWallet/pull/2
+- Merged Firestore Emulator tests PR: https://github.com/abdullah1xcd/StudentWallet/pull/3
+- Latest CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47569466083
+- Executable Cucumber steps: https://github.com/abdullah1xcd/StudentWallet/tree/main/features/step-definitions
 - Closed superseded auth PR: https://github.com/abdullah1xcd/StudentWallet/pull/1
 - User feedback and Firebase registration evidence: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/user-feedback.md
 

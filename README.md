@@ -126,7 +126,6 @@ users/{userId}
 
 3. Configure Firebase:
    - Provide your Firebase client credentials inside `firebase-applet-config.json` or `.env`.
-   - Deploy `firestore.rules` to ensure secure database read/write permissions.
 
 4. In Firebase Console, open **Authentication → Sign-in method** and enable **Email/Password** and **Google**. Under **Authentication → Settings → Authorized domains**, ensure the local development host and the deployed Vercel domain are listed. The application code cannot enable these provider settings automatically; verify them in the Firebase project before testing sign-up, sign-in, or password reset.
 5. Deploy `firestore.rules` to ensure secure database read/write permissions.

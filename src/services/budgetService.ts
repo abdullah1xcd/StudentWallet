@@ -73,7 +73,7 @@ export async function setMonthlyBudget(
       };
     } else {
       const data: Omit<Budget, 'id'> = {
-        amount: Number(amount),
+        amount: normalizedAmount,
         month,
         year,
         createdAt: new Date().toISOString(),

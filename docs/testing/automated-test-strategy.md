@@ -40,3 +40,9 @@ The current CI workflow does not collect code coverage or enforce an 80% thresho
 2. Configure Firebase Emulator and `@firebase/rules-unit-testing`, then test owner isolation, validation, and default-deny behavior against the running emulator.
 3. Add browser-level tests for transaction creation/editing and budget alerts if UI behavior must be demonstrated.
 4. Install a Vitest-compatible coverage provider, set the required threshold, and verify the generated CI coverage report.
+
+## Firebase Emulator integration (implemented)
+
+`src/test/firestore.emulator.test.ts` uses `@firebase/rules-unit-testing` against the Firestore Emulator. It covers unauthenticated access, owner profile access, cross-user profile/transaction isolation, transaction amount validation, budget validation, and profile-root deletion. Run it with `bun run test:rules` (requires Java 21+). CI starts the emulator in a demo project and runs this suite separately from the regular Vitest suite.
+
+This does not replace browser-level end-to-end testing. Cucumber execution and coverage reporting/thresholds remain outstanding.

@@ -146,7 +146,7 @@ The repository uses **Vitest** for automated tests. The available scripts are:
 
 The suite includes five domain-level financial acceptance checks in `src/test/gherkin-acceptance.test.ts` for adding a valid expense, rejecting a non-positive amount, editing an expense without duplication, reaching the 80% budget-warning threshold, and exceeding the budget.
 
-**Testing scope:** These five checks use Vitest and Given/When/Then-style descriptions. They are not executed by a Cucumber/Gherkin runner and do not test the browser UI or live Firestore. The current Firestore rules tests are static source-contract checks, not Firebase Emulator integration tests. Code coverage is not currently collected and no 80% coverage threshold is enforced.
+**Testing scope:** The five financial acceptance checks use Vitest and Given/When/Then-style descriptions; they are not executed by a Cucumber/Gherkin runner and do not test the browser UI. Firestore security rules also have a separate emulator-backed integration suite (`bun run test:rules`) that verifies access isolation and data validation against a demo Firestore Emulator. Code coverage is not currently collected and no 80% coverage threshold is enforced.
 
 ### Gherkin feature specifications
 

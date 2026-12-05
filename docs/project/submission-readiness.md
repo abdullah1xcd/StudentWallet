@@ -56,7 +56,7 @@ Do not bulk-transition Jira issues to Done based only on the presence of applica
 Current automated checks are not full UI or backend integration coverage.
 
 - [ ] Add a real Cucumber/Gherkin runner and step definitions if required by the course rubric. Existing `.feature` files are specifications; five domain checks currently run under Vitest.
-- [ ] Configure Firebase Emulator and run actual Firestore rules integration tests. Current rules tests are static source-contract checks.
+- [x] Configure Firebase Emulator and add executable Firestore rules integration tests for auth, owner access, cross-user isolation, transaction validation, budget validation, and profile deletion. Run locally with `bun run test:rules`; CI runs the suite with Java 21.
 - [ ] Add browser/UI tests if required by the rubric.
 - [ ] Add a compatible Vitest coverage provider, regenerate `bun.lock`, and enforce the required coverage threshold only after CI reports it.
 

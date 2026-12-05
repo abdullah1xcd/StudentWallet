@@ -15,13 +15,13 @@ test('login page exposes email/password and Google sign-in options', async ({ pa
   await expect(page.getByLabel('Email address')).toBeVisible();
   await expect(page.getByLabel('Password')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in with email' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Continue with Google \\/ Gmail/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Continue with Google \/ Gmail/i })).toBeVisible();
 });
 
 test('primary landing action opens the sign-in page', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Get Started with Google/i }).click();
-  await expect(page).toHaveURL(/\\/login$/);
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole('heading', { name: 'Student Portal Sign In' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in with email' })).toBeVisible();
 });
@@ -34,20 +34,20 @@ test('registration page exposes email/password and Google registration', async (
   await expect(page.getByLabel('Password')).toBeVisible();
   await expect(page.getByLabel('Confirm password')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create account with email' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Sign Up with Google \\/ Gmail/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Sign Up with Google \/ Gmail/i })).toBeVisible();
 });
 
 test('registration page links back to sign-in', async ({ page }) => {
   await page.goto('/register');
   await page.getByRole('link', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\\/login$/);
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole('heading', { name: 'Student Portal Sign In' })).toBeVisible();
 });
 
 for (const route of ['/dashboard', '/transactions', '/budgets', '/reports', '/categories', '/settings']) {
-  test(\`unauthenticated visitor is redirected from \${route} to sign in\`, async ({ page }) => {
+  test('unauthenticated visitor is redirected from ' + route + ' to sign in', async ({ page }) => {
     await page.goto(route);
-    await expect(page).toHaveURL(/\\/login$/);
+    await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByRole('heading', { name: 'Student Portal Sign In' })).toBeVisible();
   });
 }

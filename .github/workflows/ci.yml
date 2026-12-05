@@ -25,11 +25,11 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Run unit tests
-        run: bun run test
-
       - name: Install temporary Firestore test tooling
         run: bun add --no-save @firebase/rules-unit-testing firebase-tools
+
+      - name: Run unit tests
+        run: bun run test
 
       - name: Set up Java for Firebase Emulator
         uses: actions/setup-java@v4

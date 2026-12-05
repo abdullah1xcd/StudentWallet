@@ -66,4 +66,75 @@ afterAll(async () => {
   });
 
   it('allows an authenticated owner to create and read their profile', async () => {
-    const db = testEnv.authenticatedContext('alice').firesto...[truncated]
+    const db = testEnv.authenticatedContext('alice').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/alice'), validProfile));
+    const profile = await assertSucceeds(getDoc(doc(db, 'users/alice')));
+    expect(profile.data()?.email).toBe('student@example.test');
+  });
+
+  it('denies access to another user profile and their transactions', async () => {
+    const aliceDb = testEnv.authenticatedContext('alice').firestore();
+    await assertSucceeds(setDoc(doc(aliceDb, 'users/alice'), validProfile));
+    await assertSucceeds(
+      setDoc(doc(aliceDb, 'users/alice/transactions/lunch_1'), validTransaction),
+    );
+
+    const bobDb = testEnv.authenticatedContext('bob').firestore();
+    await assertFails(getDoc(doc(bobDb, 'users/alice')));
+    await assertFails(getDoc(doc(bobDb, 'users/alice/transactions/lunch_1')));
+    await assertFails(
+      setDoc(doc(bobDb, 'users/alice/transactions/forbidden'), validTransaction),
+    );
+  });
+
+  it('accepts valid owner transactions and rejects invalid amounts', async () => {
+    const db = testEnv.authenticatedContext('alice').firestore();
+    await assertSucceeds(
+      setDoc(doc(db, 'users/alice/transactions/valid_1'), validTransaction),
+    );
+    await assertFails(
+      setDoc(doc(db, 'users/alice/transactions/zero_1'), {
+        ...validTransaction,
+        amount: 0,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, 'users/alice/transactions/negative_1'), {
+        ...validTransaction,
+        amount: -5,
+      }),
+    );
+  });
+
+  it('accepts valid budgets and rejects invalid month, year, and amount', async () => {
+    const db = testEnv.authenticatedContext('alice').firestore();
+    await assertSucceeds(
+      setDoc(doc(db, 'users/alice/budgets/december_2026'), validBudget),
+    );
+    await assertFails(
+      setDoc(doc(db, 'users/alice/budgets/invalid_month'), {
+        ...validBudget,
+        month: 13,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, 'users/alice/budgets/invalid_year'), {
+        ...validBudget,
+        year: 1999,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, 'users/alice/budgets/invalid_amount'), {
+        ...validBudget,
+        amount: 0,
+      }),
+    );
+  });
+
+  it('prevents a user from creating a transaction under another user path', async () => {
+    const db = testEnv.authenticatedContext('bob').firestore();
+    await assertFails(
+      setDoc(doc(db, 'users/alice/transactions/forged'), validTransaction),
+    );
+  });
+});

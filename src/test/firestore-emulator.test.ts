@@ -38,6 +38,7 @@ const validBudget = {
 };
 
 beforeAll(async () => {
+  if (!emulatorAvailable) return;
   const host = process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080';
   const [hostName, portText] = host.split(':');
   testEnv = await initializeTestEnvironment({
@@ -51,7 +52,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await testEnv.clearFirestore();
+  if (testEnv) await testEnv.clearFirestore();
 });
 
 afterAll(async () => {

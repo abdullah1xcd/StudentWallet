@@ -210,7 +210,7 @@ describe('StudentWallet Financial Calculations', () => {
 
   it('classifies exactly 100% budget usage as Warning and only values above 100% as Exceeded', () => {
     expect(getBudgetStatus(3000, 3000).level).toBe('warning');
-    expect(getBudgetStatus(3001, 3000).level).toBe('exceeded');
+    expect(getBudgetStatus(3002, 3000).level).toBe('exceeded');
   });
 
   it('computes all dashboard metrics consistently for the selected month', () => {

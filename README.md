@@ -140,7 +140,9 @@ users/{userId}
 
 The repository uses **Vitest** for automated tests. The available scripts are:
 
-- `bun run test` — runs the Vitest test suite.
+- `bun run test` — runs the Vitest unit suite and static rule-contract checks.
+- `bun run test:rules` — runs six Firestore Emulator security-rule integration tests (requires Firebase CLI and Java).
+- `bun run test:coverage` — enforces 80% statements, branches, functions, and lines for `src/utils/calculations.ts` (the tested financial-calculation module, not the whole app).
 - `bun run lint` — runs the TypeScript compiler with `tsc --noEmit`.
 - `bun run build` — creates the production build.
 

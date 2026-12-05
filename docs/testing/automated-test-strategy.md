@@ -58,6 +58,10 @@ Vitest tests cover calculations, dashboard metrics, budget thresholds, and stati
 
 `bun run test:coverage` enforces at least 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. The previously recorded isolated V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is scoped to that module; it must not be described as 80% coverage of the entire application.
 
+## Latest verified CI run
+
+GitHub Actions run #128 (ID `47575999240`) completed successfully on commit `ab83d7f8883e8f4974d298ab94c083036c6da8ed`. All workflow steps passed: Playwright, Vitest, Cucumber, Firestore Emulator integration, scoped coverage, TypeScript, and production build. [View run #128](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240).
+
 ## Previously verified CI baseline
 
 GitHub Actions run 47570204637 completed successfully on 2026-12-05 for commit `a8f927020d9604416b73782d3186aa8a513e9654`. The recorded checks included ten Playwright tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript checking, and the production build.

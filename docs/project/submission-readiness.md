@@ -95,3 +95,10 @@ Current automated checks are not full UI or backend integration coverage.
 ## Important
 
 A green CI run and successful deployment establish technical build/deploy status only. They do not prove that every backlog story is accepted, that participants completed specified workflows, or that Scrum ceremonies and role rotation took place.
+
+
+## Newly added preparation templates (2026-12-06)
+
+- Real participant testing record: [docs/testing/real-user-testing-record.md](../testing/real-user-testing-record.md). This is blank until at least three real participants complete tasks.
+- Sprint 3 review record: [docs/sprint-reviews/sprint-3-review.md](../sprint-reviews/sprint-3-review.md). This is a preparation template, not evidence of a review meeting.
+- Retrospective facilitation guide: [docs/retrospectives/sprint-4-facilitation-guide.md](../retrospectives/sprint-4-facilitation-guide.md). This is a meeting guide, not a completed retrospective.

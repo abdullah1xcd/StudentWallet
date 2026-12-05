@@ -138,20 +138,24 @@ users/{userId}
 
 ## 6. Running Automated Tests
 
-The repository uses **Vitest** for automated unit tests. The `test` script runs `vitest run`, and the `lint` script runs the TypeScript compiler with `tsc --noEmit`.
+The repository uses **Vitest** for automated tests. The available scripts are:
 
-Run the test suite verifying all 12 core financial calculation scenarios:
+- `bun run test` — runs the Vitest test suite.
+- `bun run lint` — runs the TypeScript compiler with `tsc --noEmit`.
+- `bun run build` — creates the production build.
 
-```bash
-bun run test
-```
+The suite includes five domain-level financial acceptance checks in `src/test/gherkin-acceptance.test.ts` for adding a valid expense, rejecting a non-positive amount, editing an expense without duplication, reaching the 80% budget-warning threshold, and exceeding the budget.
 
-### BDD Scenarios
-Gherkin feature specifications are located in `/features/`:
+**Testing scope:** These five checks use Vitest and Given/When/Then-style descriptions. They are not executed by a Cucumber/Gherkin runner and do not test the browser UI or live Firestore. The current Firestore rules tests are static source-contract checks, not Firebase Emulator integration tests. Code coverage is not currently collected and no 80% coverage threshold is enforced.
+
+### Gherkin feature specifications
+
+The following feature files document intended behavior:
+
 - `features/add_expense.feature`
 - `features/budget_warnings.feature`
 
----
+They are specifications only until a Cucumber/Gherkin runner and step definitions are configured. See [Automated Test Strategy](docs/testing/automated-test-strategy.md) for current coverage, limitations, and next steps.
 
 ## 7. Deployment
 

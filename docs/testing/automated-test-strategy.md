@@ -27,13 +27,15 @@ The GitHub Actions workflow runs on pushes to `main` and pull requests targeting
 
 ## Cucumber acceptance scenarios
 
-`bun run test:cucumber` executes five Gherkin scenarios with 26 passing steps:
+`bun run test:cucumber` executes six Gherkin scenarios with 31 steps:
 
 - Create a valid expense and update the monthly total.
 - Reject a non-positive expense.
 - Edit an existing expense without duplication.
 - Show a warning at 80% budget usage.
-- Show an exceeded state above 100%.
+- Show an exceeded state at exactly 100% and above.
+
+Budget threshold classification now uses the unrounded expense-to-budget ratio, so display rounding cannot trigger 80% or 100% alerts prematurely.
 
 These are domain-level acceptance checks using an in-memory scenario context and production calculation functions. They are not live Firestore or browser tests.
 

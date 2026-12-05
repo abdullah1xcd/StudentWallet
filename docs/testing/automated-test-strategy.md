@@ -1,50 +1,67 @@
 # StudentWallet Automated Test Strategy
 
-## CI checks
+## CI quality gate
 
-The GitHub Actions workflow runs, on pushes to `main` and pull requests targeting `main`:
+The GitHub Actions workflow runs on pushes to `main` and pull requests targeting `main`:
 
-1. `bun install --frozen-lockfile`
-2. `bun run test` (Vitest)
-3. `bun run lint` (TypeScript type-check)
-4. `bun run build` (Vite production build)
+1. Frozen Bun dependency installation.
+2. Playwright browser end-to-end suite (Chromium).
+3. Vitest unit and static Firestore-rule contract checks.
+4. Cucumber/Gherkin acceptance scenarios.
+5. Firebase Firestore Emulator security-rule integration tests.
+6. V8 coverage threshold for the financial calculation module.
+7. TypeScript type-check.
+8. Vite production build.
 
-## Executable financial acceptance checks
+## Playwright browser tests
 
-`src/test/gherkin-acceptance.test.ts` contains executable Given/When/Then-style step mappings for the five MVP scenarios represented in the feature files:
+`bun run test:e2e` runs ten browser tests:
 
-- Valid expense amount updates the monthly expense total.
-- Non-positive expense amount is rejected without adding a transaction.
-- Editing an expense updates the existing item without duplicating it.
-- 80% budget usage produces the Warning state.
-- Spending above 100% produces the Exceeded state and reports the overspend.
+- Landing page title, hero heading, and primary navigation.
+- Landing page sign-in action opens the Google sign-in page.
+- Registration page displays Google registration and links to sign-in.
+- Unauthenticated visitors are redirected from dashboard, transactions, budgets, reports, categories, and settings to sign-in.
+- Landing page primary content remains visible at a mobile viewport.
 
-These are **domain-level Vitest acceptance checks**, not a Cucumber/Gherkin runner. They validate the financial calculation and in-memory state rules only.
+**Boundary:** these tests run against the local Vite development server in CI. They do not authenticate using a real Google account or verify authenticated expense/budget CRUD flows in the browser.
 
-## Important integration-test limitations
+## Cucumber acceptance scenarios
 
-The current tests do not prove that:
-- A transaction is actually written to or read from Firestore.
-- Firestore security rules accept/deny requests in the Firebase Emulator.
-- The UI renders the exact toast or alert text in a browser.
+`bun run test:cucumber` executes five Gherkin scenarios with 26 passing steps:
 
-`src/test/firestore.rules.test.ts` currently performs static source-contract checks against `firestore.rules`; it is not an Emulator integration test.
+- Create a valid expense and update the monthly total.
+- Reject a non-positive expense.
+- Edit an existing expense without duplication.
+- Show a warning at 80% budget usage.
+- Show an exceeded state above 100%.
 
-## Coverage threshold
+These are domain-level acceptance checks using an in-memory scenario context and production calculation functions. They are not live Firestore or browser tests.
 
-The current CI workflow does not collect code coverage or enforce an 80% threshold. Vitest's coverage provider is not currently installed in the dependency manifest/lockfile. Add a compatible coverage provider and regenerate `bun.lock` before enabling a coverage threshold; do not claim the threshold is met until the CI report proves it.
+## Firestore Emulator integration
 
-## Next technical steps
+`bun run test:rules` executes six integration tests against the actual `firestore.rules` in the Firebase Emulator:
 
-1. Add a real Cucumber runner and step definitions if executable `.feature` files are required by the course rubric.
-2. Configure Firebase Emulator and `@firebase/rules-unit-testing`, then test owner isolation, validation, and default-deny behavior against the running emulator.
-3. Add browser-level tests for transaction creation/editing and budget alerts if UI behavior must be demonstrated.
-4. Install a Vitest-compatible coverage provider, set the required threshold, and verify the generated CI coverage report.
+- Deny unauthenticated reads and writes.
+- Allow an authenticated owner to create/read their profile.
+- Deny cross-user profile and transaction access.
+- Accept valid transactions and reject zero/negative amounts.
+- Accept valid budgets and reject invalid month/year/amount.
+- Prevent writing transactions under another user's path.
 
-## Current verified additions (December 5, 2026)
+The emulator suite uses the demo project ID `demo-studentwallet` and does not write to production Firestore.
 
-- Firebase Emulator integration suite: six executable tests covering unauthenticated denial, owner profile access, cross-user isolation, transaction amount validation, budget validation, and forged user paths. Run with `bun run test:rules`.
-- Coverage enforcement: `bun run test:coverage` uses Vitest V8 and enforces 80% for statements, branches, functions, and lines in `src/utils/calculations.ts`. Latest isolated run measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is deliberately scoped to the financial calculation module; it is not whole-application coverage.
-- GitHub Actions runs the Emulator suite and coverage threshold. CI run 47569142755 completed successfully.
+## Unit tests and coverage
 
-- Cucumber runner: `bun run test:cucumber` executes five Gherkin scenarios (expense create/reject/edit and budget warning/exceeded) with 26 passing steps. These are domain-level acceptance tests using an in-memory scenario context and production calculation functions; they do not automate the browser or write to Firestore. Firestore authorization is covered separately by the Emulator suite.
+Vitest tests cover calculations, dashboard metrics, budget thresholds, and static rule-source contracts.
+
+`bun run test:coverage` enforces at least 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. The latest isolated V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is scoped to that module; it must not be described as 80% coverage of the entire application.
+
+## Latest verified CI
+
+GitHub Actions run 47570036476 completed successfully on 2026-12-05. All ten Playwright tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage thresholds, TypeScript checking, and the production build passed.
+
+## Remaining test scope
+
+- Authenticated end-to-end CRUD flows require a dedicated test account and safe test data strategy; they are not covered by the current Playwright suite.
+- Real participant usability testing and task-completion evidence must be gathered from actual participants.
+- Production acceptance of the authenticated workflows must be performed by the project team.

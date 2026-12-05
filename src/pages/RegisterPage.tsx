@@ -77,7 +77,7 @@ export function RegisterPage() {
           <span className="text-2xl font-black text-[#202B29] tracking-tight">Student<span className="text-[#23866B]">Wallet</span></span>
         </Link>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#202B29] tracking-tight">Create Student Account</h2>
-        <p className="text-sm text-[#78877F]">Already have an account? <Link to="/login" className="font-semibold text-[#23866B] hover:underline">Sign in</Link></p>
+        <p className="text-sm text-[#78877F]">Already have an account? <Link to="/login" className="font-semibold text-[#23866B] hover:underline">Sign in with Google or email</Link></p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">

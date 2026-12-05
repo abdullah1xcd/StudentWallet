@@ -19,7 +19,8 @@ The GitHub Actions workflow runs on pushes to `main` and pull requests targeting
 
 - Landing page title, hero heading, and primary navigation.
 - Landing page sign-in action opens the Google sign-in page.
-- Registration page displays Google registration and links to sign-in.
+- Registration page displays Google and email/password registration fields, plus sign-in navigation.
+- Login page displays email/password sign-in, password reset, and Google sign-in controls.
 - Unauthenticated visitors are redirected from dashboard, transactions, budgets, reports, categories, and settings to sign-in.
 - Landing page primary content remains visible at a mobile viewport.
 
@@ -58,9 +59,13 @@ Vitest tests cover calculations, dashboard metrics, budget thresholds, and stati
 
 `bun run test:coverage` enforces at least 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. The previously recorded isolated V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is scoped to that module; it must not be described as 80% coverage of the entire application.
 
-## Latest verified CI run
+## Latest verified CI runs
 
-GitHub Actions run #128 (ID `47575999240`) completed successfully on commit `ab83d7f8883e8f4974d298ab94c083036c6da8ed`. All workflow steps passed: Playwright, Vitest, Cucumber, Firestore Emulator integration, scoped coverage, TypeScript, and production build. [View run #128](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240).
+- Run #128 (ID `47575999240`) passed on budget-fix commit `ab83d7f8883e8f4974d298ab94c083036c6da8ed`; all steps passed. [View run #128](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240).
+- Run #133 (ID `47576393939`) passed after the registration sign-in link was restored. [View run #133](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576393939).
+- Later runs add browser assertions for email/password forms. Run #137 is the first run for the corrected exact-label selectors; verify its final result before submission. [View run #137](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576541068).
+
+A passed run verifies only the commit it tested. Do not treat older green runs as verification of later changes.
 
 ## Previously verified CI baseline
 

@@ -76,9 +76,11 @@ export function getBudgetStatus(
     };
   }
 
+  // Classify using the unrounded ratio so rounding for display cannot trigger alerts early.
+  const rawUsage = (monthlyExpenses / monthlyBudget) * 100;
   const usage = calculateBudgetUsagePercentage(monthlyExpenses, monthlyBudget) ?? 0;
 
-  if (usage < 50) {
+  if (rawUsage < 50) {
     return {
       level: 'healthy',
       label: 'Healthy',
@@ -89,7 +91,7 @@ export function getBudgetStatus(
     };
   }
 
-  if (usage < 80) {
+  if (rawUsage < 80) {
     return {
       level: 'normal',
       label: 'Normal',
@@ -100,7 +102,7 @@ export function getBudgetStatus(
     };
   }
 
-  if (usage < 100) {
+  if (rawUsage < 100) {
     return {
       level: 'warning',
       label: 'Warning',

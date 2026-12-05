@@ -7,14 +7,14 @@ This checklist records repository, CI, deployment, and Jira evidence inspected t
 - [x] Public GitHub repository and deployed Vercel application are present.
 - [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] Latest documented CI run 47570204637 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build. See [GitHub Actions run](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637).
+- [x] Latest full CI run #128 (run ID 47575999240) passed on commit `ab83d7f8883e8f4974d298ab94c083036c6da8ed`. Every step passed: locked dependency install, Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build. See [GitHub Actions run](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240).
 - [x] Vercel production deployment was documented as READY. Public production alias: https://student-wallet-seven.vercel.app/.
 - [x] Week 5 quality PR #2 and Firestore Emulator tests PR #3 are documented as merged.
 - [x] Automated testing scope and limitations are documented.
 - [x] Code audit found and corrected the exact-100% budget boundary: Jira SW-17 requires an exceeded alert at 100% or above, and the earlier implementation classified exactly 100% as a warning.
 - [x] Budget threshold classification now uses the unrounded ratio to avoid triggering alerts early due to one-decimal display rounding.
 - [x] Budget entry accepts cents and the service rounds persisted values to two-decimal monetary precision.
-- [ ] CI verification for the latest budget-threshold and precision changes is pending; do not treat these commits as verified until the newest workflow run completes successfully.
+- [x] CI run #128 passed after the budget-threshold and precision changes, including unit tests, Cucumber, emulator rules, Playwright, coverage, TypeScript, and production build.
 - [x] Five Cucumber scenarios (26 steps) and six Firestore Emulator security-rule integration tests are documented.
 - [x] Ten Playwright browser tests cover public navigation, registration/sign-in navigation, unauthenticated protected-route redirects, and mobile landing-page visibility. They do not prove authenticated CRUD in production.
 - [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the recorded V8 report is module-scoped, not whole-app coverage.
@@ -80,7 +80,7 @@ Do not bulk-transition issues to Done or assign owners based only on code presen
 
 - Repository: https://github.com/abdullah1xcd/StudentWallet
 - Production application: https://student-wallet-seven.vercel.app/
-- Latest documented CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
+- Latest successful CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240
 - Discussion preparation: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/discussion/dr-cherry-discussion-guide.md
 - Sprint 3 execution plan: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/sprint-3-execution-plan.md
 - Release and rollback runbook: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/release-and-rollback-runbook.md

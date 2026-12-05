@@ -88,13 +88,13 @@ Explain how genuine observations will be grouped, converted into backlog changes
 
 CI automatically runs checks after a push or pull request. A Green Build means configured checks passed; a Red Build means one or more checks failed.
 
-Latest verified evidence before the latest documentation-only updates:
-- Commit: a8f927020d9604416b73782d3186aa8a513e9654
-- GitHub Actions run: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
-- Result: completed successfully.
-- Checks included frozen Bun install, Playwright, Vitest, Cucumber, Firestore Emulator rules tests, scoped coverage, TypeScript, and Vite build.
+Latest verified evidence:
+- Budget-boundary fix commit `ab83d7f` passed full CI run #128: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240
+- Email/password login page commit `a973365` passed CI run #131: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576247283
+- A subsequent registration-link adjustment and extra Playwright assertions are being checked by newer runs; verify run #134/#135 before the discussion.
+- Checks include frozen Bun install, Playwright, Vitest, Cucumber, Firestore Emulator rules tests, scoped coverage, TypeScript, and Vite build.
 
-Documentation changes also trigger CI. Verify the latest run before the discussion rather than assuming it passed.
+A CI run for an earlier commit does not verify later changes. Check the run matching the latest commit before the discussion.
 
 If CI fails: identify the failing step, reproduce locally where possible, fix the root cause, add/update a regression test if appropriate, and rerun CI. Do not bypass a failing quality gate without documenting an approved reason.
 
@@ -117,7 +117,7 @@ StudentWallet has five Cucumber scenarios and 26 steps. Important boundary: Cucu
 
 - Build command: bun run build.
 - Production host: Vercel.
-- Current production deployment was verified READY for commit a8f9270.
+- Production deployment was verified READY for the budget-fix commit `ab83d7f`. The newer email/password authentication UI commits have not yet been confirmed deployed to production.
 - A rollback restores a previously known-good production deployment; it does not mean deleting the current deployment.
 
 Safe rollback outline:
@@ -180,7 +180,7 @@ The current AI log records work attributed to Abdullah on 2026-12-05. Other memb
 | Playwright | 10 public navigation/route/mobile tests |
 | Firestore Emulator | 6 security-rule integration tests |
 | Coverage | 80% threshold scoped to src/utils/calculations.ts, not whole app |
-| Last previously verified CI | Run 47570204637 passed on commit a8f9270; check latest docs CI before discussion |
+| Last fully verified budget-fix CI | Run #128 passed on commit ab83d7f; email/password UI CI and deployment must be rechecked |
 | Jira | 24 issues inspected; all To Do and unassigned at last check |
 
 ## Final rehearsal checklist

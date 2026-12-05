@@ -7,8 +7,8 @@ This checklist records repository evidence available on 2026-12-05. It is a stat
 - [x] Public GitHub repository and deployed Vercel application are present.
 - [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] Latest CI run 47570036476 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build.
-- [x] Vercel production deployment for main commit `bee8ee1` reported READY.
+- [x] Latest CI run 47570204637 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build.
+- [x] Vercel production deployment for main commit `a8f9270` reported READY. The verified deployment URL is https://student-wallet-grih9sf8r-haroon15.vercel.app and the public production alias is https://student-wallet-seven.vercel.app/.
 - [x] Reviewed Week 5 quality PR #2 was merged to `main` as `928afc4`.
 - [x] Superseded authentication PR #1 was closed with an explanation. Its older login-page variant was not merged because it would overwrite the current Google-only login flow; useful auth-state handling was applied to `main`.
 - [x] Automated testing scope and limitations are documented.
@@ -35,7 +35,7 @@ This checklist records repository evidence available on 2026-12-05. It is a stat
 
 ### Scrum process and Jira
 
-Jira was checked on 2026-12-05. The project now contains 24 issues: 5 Epics, 15 Stories, and 4 Tasks. Authentication story SW-5 and SW-6 were moved under new Epic SW-24. All inspected issues remain `To Do`; no assignees were set because actual ownership was not confirmed. Sprint 0, Sprint 1, and Sprint 2 were still marked `Future` despite their scheduled end dates having passed. Sprint 3 and Sprint 4 were also marked `Future`, consistent with their scheduled dates at the time of that inspection.
+Jira board 3 (SW) was checked directly on 2026-12-05. It contains 24 issues: 5 Epics, 15 Stories, and 4 Tasks. All 24 inspected issues are currently `To Do` and unassigned. The board data shows Sprint 0 (15–21 Nov), Sprint 1 (22–28 Nov), and Sprint 2 (29 Nov–5 Dec) still marked `Future` even though their scheduled end dates have passed. Sprint 3 is scheduled for 6–12 Dec and Sprint 4 for 13–19 Dec; both are currently marked `Future`. Do not change issue statuses or assignees until the team verifies the actual work and ownership. SW-5 specifically describes email/password registration and sign-in, but the current login UI exposes Google sign-in only; its own Jira description says keep it To Do until that UI is implemented/tested or the team formally removes the scope. SW-6 is the Google sign-in story.
 
 - [ ] Team reviews every Jira issue and records the real status.
 - [ ] Team assigns actual owners; no ownership is inferred from job titles or commits.
@@ -63,6 +63,9 @@ Current automated checks are not full UI or backend integration coverage.
 - [x] Configure Firebase Emulator and run six actual Firestore rules integration tests. Static source-contract checks remain as separate tests.
 - [x] Add and run browser/UI end-to-end tests for public navigation, unauthenticated route guards, and mobile landing-page visibility (10 tests passed in CI).
 - [ ] Extend browser tests to authenticated expense/budget CRUD using a dedicated safe test account.
+- [x] Add a project-specific discussion guide covering story evidence, DoD, estimation, retrospective, user feedback, CI, Gherkin, deployment/rollback, and AI verification.
+- [x] Add a Sprint 3 execution plan with participant testing and role-rotation evidence requirements.
+- [x] Add a production release and rollback runbook. This documents a procedure; it does not claim a rollback was executed.
 - [x] Add V8 coverage reporting and enforce an 80% threshold for statements, branches, functions, and lines in `src/utils/calculations.ts`. Coverage is intentionally not represented as whole-app coverage.
 
 ### Release
@@ -71,6 +74,7 @@ Current automated checks are not full UI or backend integration coverage.
 - [ ] Resolve the Jira and sprint evidence above.
 - [ ] Run final manual smoke tests against the production deployment and verify key authenticated workflows.
 - [ ] Obtain team approval before creating the `v1.0` tag/release.
+- [ ] Perform and record a production smoke test using a dedicated test account.
 
 ## Evidence links
 
@@ -79,7 +83,10 @@ Current automated checks are not full UI or backend integration coverage.
 - Latest feedback documentation CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47567148208
 - Merged Week 5 PR: https://github.com/abdullah1xcd/StudentWallet/pull/2
 - Merged Firestore Emulator tests PR: https://github.com/abdullah1xcd/StudentWallet/pull/3
-- Latest CI (all checks passed): https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570036476
+- Latest CI (all checks passed): https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
+- Discussion preparation: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/discussion/dr-cherry-discussion-guide.md
+- Sprint 3 execution plan: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/sprint-3-execution-plan.md
+- Release and rollback runbook: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/release-and-rollback-runbook.md
 - Playwright browser tests: https://github.com/abdullah1xcd/StudentWallet/blob/main/e2e/public-routes.pw.mjs
 - Executable Cucumber steps: https://github.com/abdullah1xcd/StudentWallet/tree/main/features/step-definitions
 - Closed superseded auth PR: https://github.com/abdullah1xcd/StudentWallet/pull/1

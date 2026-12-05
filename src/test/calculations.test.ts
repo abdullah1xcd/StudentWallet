@@ -77,7 +77,7 @@ describe('financial calculations', () => {
   it('returns null budget values when no positive budget exists', () => {
     expect(calculateRemainingBudget(null, 100)).toBeNull();
     expect(calculateRemainingBudget(0, 100)).toBeNull();
-    expect(calculateBudgetUsagePercentage(undefined, 100)).toBeNull();
+    expect(calculateBudgetUsagePercentage(100, undefined)).toBeNull();
   });
 
   it('calculates remaining budget and rounded usage percentage', () => {

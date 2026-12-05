@@ -1,30 +1,40 @@
 # StudentWallet — Real User Testing Script
 
-**Purpose:** Collect genuine usability feedback from at least three people who are not part of the development team, if the course requirement asks for external users.
+**Purpose:** Collect genuine, task-based usability feedback from at least three people who are not part of the development team, if required by the course.
 
-**Important:** Complete this session with each participant. Do not fill in answers on their behalf, and do not reuse the fictional sample reviews in `docs/demo/sample-user-reviews.md` as evidence.
+**Current status:** This is a protocol only. No participant sessions or results are claimed by this document.
 
-## Before the session
+## 1. Before each session
 
-- Open the deployed application: https://student-wallet-seven.vercel.app/
-- Ask permission before taking notes or screenshots.
-- Do not ask participants to share real bank details, passwords, or sensitive financial information.
-- Use a test account and clearly fictional transaction amounts.
-- Record an anonymous participant code (P1, P2, P3), date, device type, and browser. Do not publish names or personal contact details.
+- Open https://student-wallet-seven.vercel.app/.
+- Ask for consent before taking notes, audio, video, or screenshots. Participation is voluntary.
+- Use anonymous participant codes P01, P02, P03. Do not publish names, email addresses, Firebase UIDs, passwords, account identifiers, or personal financial data.
+- Use a dedicated test account and fictional transaction amounts. Do not ask participants to disclose personal Google credentials; let them sign in privately if they choose to participate.
+- Record date/time, device, browser, build/deployment tested, and facilitator.
+- Explain that you are testing the app, not the participant. Do not coach unless they are blocked; record any assistance given.
+- Stop if the app exposes another user's data or if a real-data risk appears. Record the issue without copying sensitive data.
 
-## Tasks
+## 2. Standard task scenarios
 
-Ask the participant to try these tasks without coaching unless they become blocked:
+Ask the participant to attempt each task. Use only features available in the deployed build. If a feature is missing or inaccessible, mark it Not available / Not tested and describe what happened.
 
-1. **Account access:** Register or sign in using a test account.
-2. **Add an expense:** Add a fictional expense (for example, 120 EGP for Food) and confirm it appears in the transaction history.
-3. **Edit a transaction:** Change the amount or category of the expense and verify the updated value.
-4. **Set a budget:** Set a fictional monthly budget (for example, 1,000 EGP) and inspect the budget status.
+1. **Account access:** Open the app and locate the sign-in flow. If using an authorized test account, sign in privately. Do not record credentials.
+2. **Add an expense:** Add a fictional expense (for example, 120 EGP for Food) and check whether it appears in transaction history.
+3. **Edit or delete a transaction:** Change the test expense amount or category. Verify the updated result and check for duplicates. Delete only the fictional test transaction if the participant is comfortable and the app provides a confirmation step.
+4. **Set a monthly budget:** Set a fictional monthly budget (for example, 1,000 EGP) and inspect the displayed status.
 5. **Review a report:** Open the monthly report and explain what the totals and category breakdown mean.
 
-If a feature is unavailable or the participant cannot complete a task, record that as an observation rather than pretending it succeeded.
+Do not claim a task passed merely because the participant reached a page. Record the observable expected result and whether it actually occurred.
 
-## Questions after the tasks
+## 3. Outcome definitions
+
+- **Pass:** Participant completed the task and the expected result was observed.
+- **Partial:** Participant reached part of the goal but needed help or the result was incomplete.
+- **Fail:** Participant attempted the task but could not complete it or the observed result was incorrect.
+- **Not tested:** Task was not attempted.
+- **Not available:** The tested build did not expose the feature or the route was unavailable.
+
+## 4. Questions after the tasks
 
 Ask the same questions of each participant:
 
@@ -34,28 +44,34 @@ Ask the same questions of each participant:
 4. What is the one improvement that would make the application more useful?
 5. Overall, how would you rate the experience from 1 to 5? Why?
 
-## Record the actual results
+Record a verbatim quote only with permission and exact wording. Otherwise label it as a paraphrase.
+
+## 5. Record the actual results
 
 Copy this section once per participant and complete it immediately after the session.
 
 ### Participant P__
 
 - **Date/time:**
+- **Facilitator:**
+- **Build / deployment:**
 - **Device/browser:**
+- **Consent for notes:**
 - **Tasks attempted:**
-- **Tasks completed successfully:**
-- **Where they got stuck / errors observed:**
-- **What worked well (participant's own words or faithful summary):**
+- **Task outcomes (Pass / Partial / Fail / Not tested / Not available):**
+- **Assistance given:**
+- **Errors / blockers observed:**
+- **What worked well (quote or faithful paraphrase):**
 - **Suggested improvement:**
 - **Overall rating (1–5) and reason:**
-- **Evidence reference (optional, with permission):**
+- **Evidence reference (optional, with permission; anonymized):**
 
-## After all sessions
+## 6. After all sessions
 
-- Group recurring issues by theme.
-- Add the genuine feedback to `docs/user-feedback.md`.
-- Update the product backlog only after the Product Owner/team reviews the feedback.
-- Record the related Jira issue keys and the reason for accepting, deferring, or rejecting each suggestion.
-- Keep participant information anonymous.
+- Add only genuine feedback to `docs/user-feedback.md`.
+- Aggregate results by task and theme; do not identify participants.
+- Record the number of participants and actual Pass / Partial / Fail / Not tested outcomes.
+- Bring findings to the Product Owner/team. Link accepted, deferred, or rejected suggestions to Jira issues and explain the decision.
+- Keep raw notes securely and publish only anonymized evidence.
 
-**Completion rule:** This script is a procedure, not evidence that testing has occurred. The requirement is complete only after three real sessions have been conducted and documented.
+**Completion rule:** This script is a procedure, not evidence that testing has occurred. The requirement is complete only after at least three genuine sessions have been conducted and documented. If a participant did not attempt a task, mark it Not tested; never infer a pass.

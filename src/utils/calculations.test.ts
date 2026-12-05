@@ -235,4 +235,31 @@ describe('StudentWallet Financial Calculations', () => {
     expect(metrics.totalIncome).toBe(5000);
     expect(metrics.totalExpenses).toBe(600);
   });
+
+  it('returns zero balance and zero monthly totals for an empty transaction list', () => {
+    expect(calculateTotalBalance([])).toBe(0);
+    expect(calculateMonthlyIncome([], '2026-11')).toBe(0);
+    expect(calculateMonthlyExpenses([], '2026-11')).toBe(0);
+  });
+
+  it('ignores transactions without a date when filtering by month', () => {
+    const undated = {
+      id: 'tx_undated',
+      type: 'expense',
+      amount: 100,
+      categoryId: 'food',
+      categoryName: 'Food',
+      description: 'Undated transaction',
+      date: '',
+      createdAt: '2026-11-01T00:00:00Z',
+    } as Transaction;
+
+    expect(filterTransactionsByMonth([undated, ...sampleTransactions], '2026-11'))
+      .toHaveLength(3);
+  });
+
+  it('keeps spending below the rounded 80% threshold in the Normal state', () => {
+    expect(getBudgetStatus(2397, 3000).level).toBe('normal');
+    expect(getBudgetStatus(2400, 3000).level).toBe('warning');
+  });
 });

@@ -63,7 +63,7 @@
 - **Data Visualization**: Recharts
 - **Form Management**: React Hook Form + Zod
 - **Backend Infrastructure**: Firebase Authentication & Cloud Firestore
-- **Testing**: Vitest + React Testing Library + Gherkin BDD Features
+- **Testing**: Vitest + Cucumber + Playwright + Firebase Emulator
 
 ---
 
@@ -138,27 +138,21 @@ users/{userId}
 
 ## 6. Running Automated Tests
 
-The repository uses **Vitest** for automated tests. The available scripts are:
+The project uses several complementary testing layers:
 
-- `bun run test` — runs the Vitest unit suite and static rule-contract checks.
-- `bun run test:rules` — runs six Firestore Emulator security-rule integration tests (requires Firebase CLI and Java).
-- `bun run test:coverage` — enforces 80% statements, branches, functions, and lines for `src/utils/calculations.ts` (the tested financial-calculation module, not the whole app).
-- `bun run test:cucumber` — executes the checked-in Gherkin feature files with Cucumber step definitions (domain-level acceptance checks; not browser or live-Firestore tests).
-- `bun run lint` — runs the TypeScript compiler with `tsc --noEmit`.
-- `bun run build` — creates the production build.
+- `bun run test` — Vitest unit tests and static Firestore-rule contract checks.
+- `bun run test:cucumber` — five executable Gherkin scenarios with Cucumber step definitions (domain-level acceptance behavior).
+- `bun run test:rules` — six Firestore security-rule integration tests against the Firebase Emulator (requires Firebase CLI and Java).
+- `bun run test:coverage` — enforces 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. This threshold applies to the financial calculation module, not the entire application.
+- `bun run test:e2e` — ten Playwright browser tests for the landing page, Google sign-in and registration screens, unauthenticated access protection for dashboard routes, and mobile landing-page visibility.
+- `bun run lint` — TypeScript check.
+- `bun run build` — production build.
 
-The suite includes five domain-level financial acceptance checks in `src/test/gherkin-acceptance.test.ts` for adding a valid expense, rejecting a non-positive amount, editing an expense without duplication, reaching the 80% budget-warning threshold, and exceeding the budget.
+### Testing boundaries
 
-**Testing scope:** These five checks use Vitest and Given/When/Then-style descriptions. They are not executed by a Cucumber/Gherkin runner and do not test the browser UI or live Firestore. The current Firestore rules tests are static source-contract checks, not Firebase Emulator integration tests. Code coverage is not currently collected and no 80% coverage threshold is enforced.
+The Playwright suite verifies public navigation and unauthenticated route guards. It does not sign in to a real Google account or test authenticated expense/budget CRUD in a live browser session. Cucumber scenarios validate domain behavior using scenario state and production calculation functions; Firestore authorization is tested separately by the Emulator suite. The 80% coverage threshold is module-scoped, not whole-application coverage.
 
-### Gherkin feature specifications
-
-The following feature files document intended behavior:
-
-- `features/add_expense.feature`
-- `features/budget_warnings.feature`
-
-They are specifications only until a Cucumber/Gherkin runner and step definitions are configured. See [Automated Test Strategy](docs/testing/automated-test-strategy.md) for current coverage, limitations, and next steps.
+The GitHub Actions workflow runs all of these checks on pushes to `main` and pull requests targeting `main`. See [Automated Test Strategy](docs/testing/automated-test-strategy.md) for the detailed scope and evidence.
 
 ## 7. Deployment
 

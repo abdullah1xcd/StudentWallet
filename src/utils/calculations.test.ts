@@ -127,11 +127,14 @@ describe('StudentWallet Financial Calculations', () => {
   });
 
   // Test 7: Budget exceeded at 100%+
-  it('triggers Budget Exceeded status when usage is 100% or greater', () => {
-    // 3200 / 3000 = 106.7%
-    const status = getBudgetStatus(3200, 3000);
-    expect(status.level).toBe('exceeded');
-    expect(status.message).toContain('You have exceeded your monthly budget');
+  it('triggers Budget Exceeded status at exactly 100% and above', () => {
+    const exactLimitStatus = getBudgetStatus(3000, 3000);
+    expect(exactLimitStatus.level).toBe('exceeded');
+    expect(exactLimitStatus.message).toContain('exceeded your monthly budget by 0');
+
+    const aboveLimitStatus = getBudgetStatus(3200, 3000);
+    expect(aboveLimitStatus.level).toBe('exceeded');
+    expect(aboveLimitStatus.message).toContain('You have exceeded your monthly budget');
   });
 
   // Test 8: Healthy and Normal thresholds
@@ -208,8 +211,8 @@ describe('StudentWallet Financial Calculations', () => {
     expect(calculateTotalBalance(userB_txs)).toBe(-500);
   });
 
-  it('classifies exactly 100% budget usage as Warning and only values above 100% as Exceeded', () => {
-    expect(getBudgetStatus(3000, 3000).level).toBe('warning');
+  it('classifies exactly 100% budget usage as Exceeded', () => {
+    expect(getBudgetStatus(3000, 3000).level).toBe('exceeded');
     expect(getBudgetStatus(3002, 3000).level).toBe('exceeded');
   });
 

@@ -28,6 +28,18 @@ jobs:
       - name: Run unit tests
         run: bun run test
 
+      - name: Install temporary Firestore test tooling
+        run: bun add --no-save @firebase/rules-unit-testing firebase-tools
+
+      - name: Set up Java for Firebase Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Run Firestore Emulator security-rule integration tests
+        run: bun run test:rules
+
       - name: Run TypeScript check
         run: bun run lint
 

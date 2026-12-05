@@ -54,11 +54,13 @@ The emulator suite uses the demo project ID `demo-studentwallet` and does not wr
 
 Vitest tests cover calculations, dashboard metrics, budget thresholds, and static rule-source contracts.
 
-`bun run test:coverage` enforces at least 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. The latest isolated V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is scoped to that module; it must not be described as 80% coverage of the entire application.
+`bun run test:coverage` enforces at least 80% statements, branches, functions, and lines for `src/utils/calculations.ts`. The previously recorded isolated V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is scoped to that module; it must not be described as 80% coverage of the entire application.
 
-## Latest verified CI
+## Previously verified CI baseline
 
-GitHub Actions run 47570036476 completed successfully on 2026-12-05. All ten Playwright tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage thresholds, TypeScript checking, and the production build passed.
+GitHub Actions run 47570204637 completed successfully on 2026-12-05 for commit `a8f927020d9604416b73782d3186aa8a513e9654`. The recorded checks included ten Playwright tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript checking, and the production build.
+
+Subsequent documentation-only commits triggered additional CI runs. Check the live [GitHub Actions page](https://github.com/abdullah1xcd/StudentWallet/actions) for their current status before submission. Do not describe an in-progress run as passed.
 
 ## Remaining test scope
 

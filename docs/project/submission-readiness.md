@@ -11,6 +11,10 @@ This checklist records repository, CI, deployment, and Jira evidence inspected t
 - [x] Vercel production deployment was documented as READY. Public production alias: https://student-wallet-seven.vercel.app/.
 - [x] Week 5 quality PR #2 and Firestore Emulator tests PR #3 are documented as merged.
 - [x] Automated testing scope and limitations are documented.
+- [x] Code audit found and corrected the exact-100% budget boundary: Jira SW-17 requires an exceeded alert at 100% or above, and the earlier implementation classified exactly 100% as a warning.
+- [x] Budget threshold classification now uses the unrounded ratio to avoid triggering alerts early due to one-decimal display rounding.
+- [x] Budget entry accepts cents and the service rounds persisted values to two-decimal monetary precision.
+- [ ] CI verification for the latest budget-threshold and precision changes is pending; do not treat these commits as verified until the newest workflow run completes successfully.
 - [x] Five Cucumber scenarios (26 steps) and six Firestore Emulator security-rule integration tests are documented.
 - [x] Ten Playwright browser tests cover public navigation, registration/sign-in navigation, unauthenticated protected-route redirects, and mobile landing-page visibility. They do not prove authenticated CRUD in production.
 - [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the recorded V8 report is module-scoped, not whole-app coverage.

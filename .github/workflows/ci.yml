@@ -25,11 +25,8 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install temporary Firestore test tooling
-        run: bun add --no-save @firebase/rules-unit-testing firebase-tools @vitest/coverage-v8@5.1.0 @cucumber/cucumber
-
-      - name: Install temporary browser test tooling
-        run: bun add --no-save @playwright/test
+      - name: Install temporary test tooling
+        run: bun add --no-save @firebase/rules-unit-testing firebase-tools @vitest/coverage-v8@5.1.0 @cucumber/cucumber @playwright/test
 
       - name: Install Chromium for browser tests
         run: bunx playwright install --with-deps chromium

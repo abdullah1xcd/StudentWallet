@@ -7,6 +7,7 @@ import {
   calculateBudgetUsagePercentage,
   calculateRemainingBudget,
   getBudgetStatus,
+  computeDashboardMetrics,
 } from './calculations';
 import { Transaction } from '../types';
 
@@ -205,5 +206,33 @@ describe('StudentWallet Financial Calculations', () => {
 
     expect(calculateTotalBalance(userA_txs)).toBe(2000);
     expect(calculateTotalBalance(userB_txs)).toBe(-500);
+  });
+
+  it('classifies exactly 100% budget usage as Warning and only values above 100% as Exceeded', () => {
+    expect(getBudgetStatus(3000, 3000).level).toBe('warning');
+    expect(getBudgetStatus(3001, 3000).level).toBe('exceeded');
+  });
+
+  it('computes all dashboard metrics consistently for the selected month', () => {
+    const metrics = computeDashboardMetrics(sampleTransactions, '2026-11', 3000);
+
+    expect(metrics).toEqual({
+      totalBalance: 3600,
+      totalIncome: 5000,
+      totalExpenses: 600,
+      monthlyBudget: 3000,
+      remainingBudget: 2400,
+      budgetUsagePercent: 20,
+    });
+  });
+
+  it('returns null budget metrics when no positive monthly budget is configured', () => {
+    const metrics = computeDashboardMetrics(sampleTransactions, '2026-11', 0);
+
+    expect(metrics.monthlyBudget).toBeNull();
+    expect(metrics.remainingBudget).toBeNull();
+    expect(metrics.budgetUsagePercent).toBeNull();
+    expect(metrics.totalIncome).toBe(5000);
+    expect(metrics.totalExpenses).toBe(600);
   });
 });

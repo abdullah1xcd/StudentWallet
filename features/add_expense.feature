@@ -16,3 +16,11 @@ Feature: Add Expense
     When the student submits an expense with amount "-50 EGP"
     Then the validation system should block the submission with "Amount must be greater than zero"
     And no document should be created in Firestore
+
+  Scenario: Student edits an existing expense
+    Given the student is authenticated with UID "student_123"
+    And an expense of "150 EGP" exists with description "Cafeteria Lunch"
+    When the student updates the expense amount to "180 EGP"
+    Then the existing transaction should be updated under "/users/student_123/transactions"
+    And the dashboard expense total should reflect "180 EGP"
+    And no duplicate transaction should be created

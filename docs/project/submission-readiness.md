@@ -47,7 +47,8 @@ The Sprint 3 sprint-data query returned four stories (SW-15 to SW-18), all To Do
 - [ ] Verify TA approval and team membership/account evidence for SW-20.
 - [ ] Confirm team review of project vision (SW-21), backlog estimates/priorities (SW-22), and Definition of Done/repository setup (SW-23).
 - [x] Implemented email/password sign-in and registration UI, password reset action, and retained Google sign-in (commits `a973365` and `bba9d82`).
-- [ ] Re-run the browser suite against the latest auth UI, verify Firebase Console email/password provider is enabled, and manually test registration/login/reset with a safe test account before accepting SW-5. Do not transition it to Done before those checks.
+- [x] Browser form-visibility and navigation checks for email/password registration and login passed in CI run #140 (commit `ce69c2f`).
+- [ ] Verify Firebase Console Email/Password provider and Vercel authorized domains, then manually test registration/login/reset with a safe test account before accepting SW-5. Do not transition it to Done before those checks.
 
 Do not bulk-transition issues to Done or assign owners based only on code presence, documentation, or assumed role responsibility.
 
@@ -82,7 +83,7 @@ Do not bulk-transition issues to Done or assign owners based only on code presen
 - Email/password login and registration forms were added while preserving Google authentication.
 - Login includes password-reset email flow and basic Firebase error messaging.
 - Browser coverage now checks visible login and registration form fields; it does not submit credentials or prove Firebase provider configuration.
-- CI run #131 passed on the login-page commit. Run #132 failed only because a registration navigation link no longer matched the existing browser test; the link was restored in commit `3b83465`. Run #134, which includes additional form assertions, is pending. Do not call the latest auth change fully verified until that run passes and Vercel production is updated.
+- CI run #131 passed on the login-page commit. Run #132 failed only because a registration navigation link no longer matched the existing browser test; the link was restored in commit `3b83465`. Run #140 passed with the corrected exact-label selectors; run #142 also passed after documentation updates. Vercel production has not yet been updated with the auth UI: a manual deployment request was blocked by Vercel's daily deployment API limit (HTTP 402; retry after 24 hours). Do not call the auth change production-verified.
 
 ## Evidence links
 

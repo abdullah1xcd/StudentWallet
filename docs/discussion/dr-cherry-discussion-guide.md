@@ -91,7 +91,7 @@ CI automatically runs checks after a push or pull request. A Green Build means c
 Latest verified evidence:
 - Budget-boundary fix commit `ab83d7f` passed full CI run #128: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240
 - Email/password login page commit `a973365` passed CI run #131: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576247283
-- A subsequent registration-link adjustment and extra Playwright assertions are being checked by newer runs; verify run #134/#135 before the discussion.
+- Email/password login and registration UI were added; browser form-visibility/navigation checks passed in run #140. The documentation updates passed in run #142. The latest auth UI is not yet confirmed on Vercel production because Vercel blocked the manual deployment request with its daily deployment API limit (HTTP 402).
 - Checks include frozen Bun install, Playwright, Vitest, Cucumber, Firestore Emulator rules tests, scoped coverage, TypeScript, and Vite build.
 
 A CI run for an earlier commit does not verify later changes. Check the run matching the latest commit before the discussion.
@@ -117,7 +117,7 @@ StudentWallet has five Cucumber scenarios and 26 steps. Important boundary: Cucu
 
 - Build command: bun run build.
 - Production host: Vercel.
-- Production deployment was verified READY for the budget-fix commit `ab83d7f`. The newer email/password authentication UI commits have not yet been confirmed deployed to production.
+- Production deployment was verified READY for the budget-fix commit `ab83d7f`. The newer email/password authentication UI passed CI but is not yet deployed to production; a manual deployment request hit Vercel's daily API deployment limit (HTTP 402).
 - A rollback restores a previously known-good production deployment; it does not mean deleting the current deployment.
 
 Safe rollback outline:
@@ -180,7 +180,7 @@ The current AI log records work attributed to Abdullah on 2026-12-05. Other memb
 | Playwright | 10 public navigation/route/mobile tests |
 | Firestore Emulator | 6 security-rule integration tests |
 | Coverage | 80% threshold scoped to src/utils/calculations.ts, not whole app |
-| Last fully verified budget-fix CI | Run #128 passed on commit ab83d7f; email/password UI CI and deployment must be rechecked |
+| Last fully verified auth UI CI | Run #140 passed on commit ce69c2f; production deployment is pending Vercel API quota reset |
 | Jira | 24 issues inspected; all To Do and unassigned at last check |
 
 ## Final rehearsal checklist

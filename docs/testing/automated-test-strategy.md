@@ -63,7 +63,7 @@ Vitest tests cover calculations, dashboard metrics, budget thresholds, and stati
 
 - Run #128 (ID `47575999240`) passed on budget-fix commit `ab83d7f8883e8f4974d298ab94c083036c6da8ed`; all steps passed. [View run #128](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240).
 - Run #133 (ID `47576393939`) passed after the registration sign-in link was restored. [View run #133](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576393939).
-- Later runs add browser assertions for email/password forms. Run #137 is the first run for the corrected exact-label selectors; verify its final result before submission. [View run #137](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576541068).
+- Run #140 passed on commit `ce69c2f` after adding browser assertions for email/password forms and correcting exact-label selectors. Run #142 also passed after the documentation updates. [View run #140](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576660454) · [View run #142](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576696682).
 
 A passed run verifies only the commit it tested. Do not treat older green runs as verification of later changes.
 

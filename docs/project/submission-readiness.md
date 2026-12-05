@@ -16,7 +16,7 @@ This checklist records repository, CI, deployment, and Jira evidence inspected t
 - [x] Budget entry accepts cents and the service rounds persisted values to two-decimal monetary precision.
 - [x] CI run #128 passed after the budget-threshold and precision changes, including unit tests, Cucumber, emulator rules, Playwright, coverage, TypeScript, and production build.
 - [x] Five Cucumber scenarios (26 steps) and six Firestore Emulator security-rule integration tests are documented.
-- [x] Ten Playwright browser tests cover public navigation, registration/sign-in navigation, unauthenticated protected-route redirects, and mobile landing-page visibility. They do not prove authenticated CRUD in production.
+- [x] Ten Playwright browser tests cover public navigation, registration/sign-in navigation, unauthenticated protected-route redirects, and mobile landing-page visibility. The latest test edit adds assertions for email/password fields and reset navigation; CI run #134 is pending. These tests do not prove authenticated CRUD in production.
 - [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the recorded V8 report is module-scoped, not whole-app coverage.
 - [x] User-testing procedure and blank evidence template are present.
 - [x] Fictional reviews are labelled demo-only and are not treated as real feedback.
@@ -46,7 +46,8 @@ The Sprint 3 sprint-data query returned four stories (SW-15 to SW-18), all To Do
 - [ ] Confirm Sprint 3 Product Owner and Scrum Master rotation and record the new role holders in `docs/project/team-roles.md`.
 - [ ] Verify TA approval and team membership/account evidence for SW-20.
 - [ ] Confirm team review of project vision (SW-21), backlog estimates/priorities (SW-22), and Definition of Done/repository setup (SW-23).
-- [ ] Review SW-5: the issue's acceptance criteria describe email/password UI, while the current login page exposes Google sign-in only. Keep it To Do unless that scope is implemented/tested or formally changed by the team.
+- [x] Implemented email/password sign-in and registration UI, password reset action, and retained Google sign-in (commits `a973365` and `bba9d82`).
+- [ ] Re-run the browser suite against the latest auth UI, verify Firebase Console email/password provider is enabled, and manually test registration/login/reset with a safe test account before accepting SW-5. Do not transition it to Done before those checks.
 
 Do not bulk-transition issues to Done or assign owners based only on code presence, documentation, or assumed role responsibility.
 
@@ -76,11 +77,19 @@ Do not bulk-transition issues to Done or assign owners based only on code presen
 - [ ] Obtain explicit team approval before creating the `v1.0` tag/release.
 - [ ] Perform and record production smoke test using a dedicated test account.
 
+### Latest authentication work (2026-12-06)
+
+- Email/password login and registration forms were added while preserving Google authentication.
+- Login includes password-reset email flow and basic Firebase error messaging.
+- Browser coverage now checks visible login and registration form fields; it does not submit credentials or prove Firebase provider configuration.
+- CI run #131 passed on the login-page commit. Run #132 failed only because a registration navigation link no longer matched the existing browser test; the link was restored in commit `3b83465`. Run #134, which includes additional form assertions, is pending. Do not call the latest auth change fully verified until that run passes and Vercel production is updated.
+
 ## Evidence links
 
 - Repository: https://github.com/abdullah1xcd/StudentWallet
 - Production application: https://student-wallet-seven.vercel.app/
-- Latest successful CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240
+- Latest successful full CI before authentication UI changes: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47575999240
+- Authentication UI CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47576419409
 - Discussion preparation: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/discussion/dr-cherry-discussion-guide.md
 - Sprint 3 execution plan: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/sprint-3-execution-plan.md
 - Release and rollback runbook: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/release-and-rollback-runbook.md

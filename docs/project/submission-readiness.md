@@ -7,13 +7,14 @@ This checklist records repository evidence available on 2026-12-05. It is a stat
 - [x] Public GitHub repository and deployed Vercel application are present.
 - [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] Latest CI run 47569466083 passed after adding Cucumber, Firestore Emulator, and scoped coverage checks.
-- [x] Vercel reported a successful deployment for `32aaed0`.
+- [x] Latest CI run 47570036476 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build.
+- [x] Vercel production deployment for main commit `bee8ee1` reported READY.
 - [x] Reviewed Week 5 quality PR #2 was merged to `main` as `928afc4`.
 - [x] Superseded authentication PR #1 was closed with an explanation. Its older login-page variant was not merged because it would overwrite the current Google-only login flow; useful auth-state handling was applied to `main`.
 - [x] Automated testing scope and limitations are documented.
 - [x] Six real Firestore Emulator security-rule integration tests were added and merged via PR #3.
-- [x] Five Cucumber scenarios (26 steps) now execute against the production financial calculation functions and scenario state.
+- [x] Five Cucumber scenarios (26 steps) execute against the production financial calculation functions and scenario state.
+- [x] Ten Playwright browser tests cover the public landing, sign-in/registration navigation, six unauthenticated protected-route redirects, and mobile landing-page visibility. These run against the local Vite server in CI.
 - [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the local V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is module-scoped, not whole-app coverage.
 - [x] User-testing procedure is documented.
 - [x] Three fictional reviews are stored separately as demo-only content and are not treated as real feedback.
@@ -60,7 +61,8 @@ Current automated checks are not full UI or backend integration coverage.
 
 - [x] Add an executable Cucumber/Gherkin runner and step definitions for the five existing feature scenarios (26 passing steps). These are domain-level checks, not browser automation.
 - [x] Configure Firebase Emulator and run six actual Firestore rules integration tests. Static source-contract checks remain as separate tests.
-- [ ] Add and run browser/UI end-to-end tests; browser automation was not successfully executed in the available isolated environment.
+- [x] Add and run browser/UI end-to-end tests for public navigation, unauthenticated route guards, and mobile landing-page visibility (10 tests passed in CI).
+- [ ] Extend browser tests to authenticated expense/budget CRUD using a dedicated safe test account.
 - [x] Add V8 coverage reporting and enforce an 80% threshold for statements, branches, functions, and lines in `src/utils/calculations.ts`. Coverage is intentionally not represented as whole-app coverage.
 
 ### Release
@@ -77,7 +79,8 @@ Current automated checks are not full UI or backend integration coverage.
 - Latest feedback documentation CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47567148208
 - Merged Week 5 PR: https://github.com/abdullah1xcd/StudentWallet/pull/2
 - Merged Firestore Emulator tests PR: https://github.com/abdullah1xcd/StudentWallet/pull/3
-- Latest CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47569466083
+- Latest CI (all checks passed): https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570036476
+- Playwright browser tests: https://github.com/abdullah1xcd/StudentWallet/blob/main/e2e/public-routes.pw.mjs
 - Executable Cucumber steps: https://github.com/abdullah1xcd/StudentWallet/tree/main/features/step-definitions
 - Closed superseded auth PR: https://github.com/abdullah1xcd/StudentWallet/pull/1
 - User feedback and Firebase registration evidence: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/user-feedback.md

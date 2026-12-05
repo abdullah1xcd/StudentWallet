@@ -63,6 +63,12 @@ describe('Gherkin acceptance step mappings — financial domain rules', () => {
     expect(status.message).toContain('80%');
   });
 
+  it('Budget Exceeded: triggers the exceeded alert at exactly 100%', () => {
+    const status = getBudgetStatus(3000, 3000);
+    expect(status.level).toBe('exceeded');
+    expect(status.message).toContain('exceeded your monthly budget by 0');
+  });
+
   it('Budget Exceeded: reports spending above 100% of the limit', () => {
     // Given a monthly budget of 3000 EGP and expenses of 3300 EGP
     const status = getBudgetStatus(3300, 3000);

@@ -1,34 +1,37 @@
 # StudentWallet — Submission Readiness (2026-12-05)
 
-This checklist records repository and Jira evidence available on 2026-12-05. It is a status report, not a claim that every course requirement has been completed. Compare it with the instructor's latest rubric before submission.
+This checklist records repository evidence available on 2026-12-05. It is a status report, not a claim that every course requirement has been completed. Compare it with the instructor's latest rubric.
 
 ## Verified technical work
 
 - [x] Public GitHub repository and deployed Vercel application are present.
-- [x] Vitest domain-level acceptance checks cover adding a valid expense, rejecting non-positive amounts, editing without duplication, the 80% warning, and exceeding 100%.
+- [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] CI passed for the latest auth error-handling commit `32aaed0`.
+- [x] CI passed for auth error-handling commit `32aaed0`; the latest user-feedback documentation commit `cbbf534` also has a successful push workflow (run 47567148208).
 - [x] Vercel reported a successful deployment for `32aaed0`.
 - [x] Reviewed Week 5 quality PR #2 was merged to `main` as `928afc4`.
-- [x] Superseded authentication PR #1 was closed with an explanation. Its old login-page variant was not merged because it would overwrite the current Google-only login flow.
+- [x] Superseded authentication PR #1 was closed with an explanation. Its older login-page variant was not merged because it would overwrite the current Google-only login flow; useful auth-state handling was applied to `main`.
 - [x] Automated testing scope and limitations are documented.
 - [x] User-testing procedure is documented.
-- [x] Three fictional reviews are stored separately as demo-only content and explicitly are not evidence of real user testing.
+- [x] Three fictional reviews are stored separately as demo-only content and are not treated as real feedback.
+- [x] Four Firebase Authentication account records were supplied by the project owner, with creation and last-sign-in dates. The owner identified them as Google sign-ins; the supplied excerpt did not show the provider column, so this attribution is owner-reported.
+- [x] Four positive feedback summaries (three Very Good, one Good) were confirmed by the project owner and recorded as paraphrases, not verbatim quotations.
 - [x] AI-assisted work performed on 2026-12-05 is recorded in `docs/ai-log.md`.
 
 ## Items that remain incomplete or require team evidence
 
 ### Real user testing
 
-- [ ] Three real participants have tested the deployed application.
-- [ ] Their actual task results, feedback, dates, and anonymous participant codes are recorded in `docs/project/feedback.md` or `docs/user-feedback.md`.
-- [ ] The backlog has been reviewed and reprioritized based on the actual feedback.
+- [x] Four owner-confirmed positive feedback summaries are recorded in `docs/user-feedback.md`.
+- [ ] Three real participants' completed task results (e.g. adding/editing an expense, setting a budget, viewing a report) are recorded with dates and anonymous participant codes.
+- [ ] Original feedback notes/messages, with personal information removed, are retained as supporting evidence where permitted.
+- [ ] The backlog has been reviewed and reprioritized based on actual feedback.
 
-The fictional examples in `docs/demo/sample-user-reviews.md` do not satisfy this requirement.
+**Evidence limitation:** Firebase Authentication registration records establish account creation/sign-in activity, not end-to-end task completion. The four feedback summaries are owner-confirmed paraphrases; they are not verbatim quotes or proof of specific tasks performed.
 
 ### Scrum process and Jira
 
-Jira was checked on 2026-12-05. The project contains 23 issues: 4 Epics, 15 Stories, and 4 Tasks. All 23 are currently `To Do` and unassigned. Sprint 0, Sprint 1, and Sprint 2 are still marked `Future` even though their scheduled end dates have passed. Sprint 3 and Sprint 4 are also marked `Future`, which is consistent with their scheduled dates at the time of this report.
+Jira was checked on 2026-12-05. The project contains 23 issues: 4 Epics, 15 Stories, and 4 Tasks. At the last inspection all 23 were `To Do` and unassigned. Sprint 0, Sprint 1, and Sprint 2 were still marked `Future` despite their scheduled end dates having passed. Sprint 3 and Sprint 4 were also marked `Future`, consistent with their scheduled dates at the time of that inspection.
 
 - [ ] Team reviews every Jira issue and records the real status.
 - [ ] Team assigns actual owners; no ownership is inferred from job titles or commits.
@@ -52,14 +55,14 @@ Do not bulk-transition Jira issues to Done based only on the presence of applica
 
 Current automated checks are not full UI or backend integration coverage.
 
-- [ ] Add a real Cucumber/Gherkin runner and step definitions if required by the course rubric. The existing `.feature` files are specifications; the five domain checks currently run under Vitest.
-- [ ] Configure Firebase Emulator and run actual Firestore rules integration tests. The current rules tests are static source-contract checks.
+- [ ] Add a real Cucumber/Gherkin runner and step definitions if required by the course rubric. Existing `.feature` files are specifications; five domain checks currently run under Vitest.
+- [ ] Configure Firebase Emulator and run actual Firestore rules integration tests. Current rules tests are static source-contract checks.
 - [ ] Add browser/UI tests if required by the rubric.
 - [ ] Add a compatible Vitest coverage provider, regenerate `bun.lock`, and enforce the required coverage threshold only after CI reports it.
 
 ### Release
 
-- [ ] Complete the real-user feedback and team review requirements.
+- [ ] Complete participant task testing and team review requirements.
 - [ ] Resolve the Jira and sprint evidence above.
 - [ ] Run final smoke tests against the production deployment.
 - [ ] Obtain team approval before creating the `v1.0` tag/release.
@@ -68,11 +71,11 @@ Current automated checks are not full UI or backend integration coverage.
 
 - Repository: https://github.com/abdullah1xcd/StudentWallet
 - Production application: https://student-wallet-seven.vercel.app/
-- Latest CI run: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47566127203
-- Latest deployment: https://vercel.com/haroon15/student-wallet/9Ev1KrhvPfy9uQfgncmmB4vCQVaC
+- Latest feedback documentation CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47567148208
 - Merged Week 5 PR: https://github.com/abdullah1xcd/StudentWallet/pull/2
 - Closed superseded auth PR: https://github.com/abdullah1xcd/StudentWallet/pull/1
+- User feedback and Firebase registration evidence: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/user-feedback.md
 
 ## Important
 
-A green CI run and successful deployment establish technical build/deploy status only. They do not prove that every backlog story is accepted, that three real users tested the app, or that Scrum ceremonies and role rotation took place.
+A green CI run and successful deployment establish technical build/deploy status only. They do not prove that every backlog story is accepted, that participants completed specified workflows, or that Scrum ceremonies and role rotation took place.

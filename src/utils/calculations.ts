@@ -100,7 +100,7 @@ export function getBudgetStatus(
     };
   }
 
-  if (usage <= 100) {
+  if (usage < 100) {
     return {
       level: 'warning',
       label: 'Warning',

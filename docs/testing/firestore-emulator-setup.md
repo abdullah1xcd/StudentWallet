@@ -1,40 +1,18 @@
 # Firestore Emulator Setup
 
-StudentWallet now has a root `firebase.json` that points the Firestore Emulator at the repository's `firestore.rules` file and uses port `8080`.
+StudentWallet loads `firestore.rules` into the Firestore Emulator on `127.0.0.1:8085`. The emulator is isolated from production Firebase.
 
-## Start the local emulator
+## Run the security-rule integration tests
 
-Prerequisites:
-- Firebase CLI installed and available as `firebase`.
-- A Java runtime supported by the installed Firebase Emulator Suite.
-
-From the repository root:
+Prerequisites: Bun and Java 21 or newer. Firebase CLI and `@firebase/rules-unit-testing` are development dependencies.
 
 ```bash
-firebase emulators:start --only firestore
+bun install
+bun run test:rules
 ```
 
-The emulator listens on `127.0.0.1:8080`. This is a local test service; it does not deploy rules or modify the production Firestore database.
+The script starts the emulator with demo project ID `demo-studentwallet-rules`, runs `src/test/firestore.emulator.test.ts`, and shuts the emulator down. No production credentials or database are used.
 
-## Integration-test work still required
+For manual startup: `bunx firebase emulators:start --only firestore --project demo-studentwallet-rules`. It listens on `127.0.0.1:8085`.
 
-The configuration alone does not execute security-rule tests. To complete that work:
-
-1. Add compatible dev dependencies for `@firebase/rules-unit-testing` and the Firebase CLI, updating `package.json` and regenerating `bun.lock` with Bun.
-2. Add a test harness that initializes the rules test environment with the project's Firestore rules and connects to the local emulator.
-3. Test at least:
-   - unauthenticated users cannot read or write user data;
-   - a signed-in user can access their own allowed documents;
-   - a user cannot read or write another user's documents;
-   - invalid transaction amounts and invalid budget fields are rejected;
-   - valid owner transactions and budgets are accepted.
-4. Run the integration suite in CI with the emulator and confirm the workflow is green.
-
-Do not use production Firebase credentials or the production Firestore database for these tests. Use the emulator's demo/test project ID.
-
-## Current status
-
-- [x] Emulator configuration committed in `firebase.json`.
-- [ ] Firebase CLI and rules-unit-testing dependencies installed and lockfile regenerated.
-- [ ] Executable emulator-backed rules tests implemented.
-- [ ] CI starts the emulator and runs the integration tests successfully.
+The emulator-backed suite checks unauthenticated denial, owner profile access, cross-user profile isolation, valid and invalid transactions, cross-user transaction isolation, budget validation, and profile-root deletion. The standard `bun run test` excludes this suite because it requires the emulator; CI runs both suites separately and sets up Java 21.

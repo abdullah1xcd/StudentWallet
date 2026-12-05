@@ -1,104 +1,91 @@
-# StudentWallet — Submission Readiness (2026-12-05)
+# StudentWallet — Submission Readiness (2026-12-06)
 
-This checklist records repository evidence available on 2026-12-05. It is a status report, not a claim that every course requirement has been completed. Compare it with the instructor's latest rubric.
+This checklist records repository, CI, deployment, and Jira evidence inspected through 2026-12-06. It is a status report, not a claim that every course requirement has been completed. Compare it with Dr. Cherry Aly's latest rubric.
 
 ## Verified technical work
 
 - [x] Public GitHub repository and deployed Vercel application are present.
 - [x] Vitest domain-level acceptance checks cover valid expense creation, non-positive amount rejection, editing without duplication, the 80% warning, and exceeding 100%.
 - [x] GitHub Actions CI runs frozen Bun installation, Vitest, TypeScript checking, and the production build.
-- [x] Latest CI run 47570204637 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build.
-- [x] Vercel production deployment for main commit `a8f9270` reported READY. The verified deployment URL is https://student-wallet-grih9sf8r-haroon15.vercel.app and the public production alias is https://student-wallet-seven.vercel.app/.
-- [x] Reviewed Week 5 quality PR #2 was merged to `main` as `928afc4`.
-- [x] Superseded authentication PR #1 was closed with an explanation. Its older login-page variant was not merged because it would overwrite the current Google-only login flow; useful auth-state handling was applied to `main`.
+- [x] Latest documented CI run 47570204637 passed: 10 Playwright browser tests, Vitest, Cucumber, six Firestore Emulator tests, scoped coverage, TypeScript, and production build. See [GitHub Actions run](https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637).
+- [x] Vercel production deployment was documented as READY. Public production alias: https://student-wallet-seven.vercel.app/.
+- [x] Week 5 quality PR #2 and Firestore Emulator tests PR #3 are documented as merged.
 - [x] Automated testing scope and limitations are documented.
-- [x] Six real Firestore Emulator security-rule integration tests were added and merged via PR #3.
-- [x] Five Cucumber scenarios (26 steps) execute against the production financial calculation functions and scenario state.
-- [x] Ten Playwright browser tests cover the public landing, sign-in/registration navigation, six unauthenticated protected-route redirects, and mobile landing-page visibility. These run against the local Vite server in CI.
-- [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the local V8 report measured 95.34% statements, 82.92% branches, 100% functions, and 95.23% lines. This is module-scoped, not whole-app coverage.
-- [x] User-testing procedure is documented.
-- [x] Three fictional reviews are stored separately as demo-only content and are not treated as real feedback.
-- [x] Four Firebase Authentication account records were supplied by the project owner, with creation and last-sign-in dates. The owner identified them as Google sign-ins; the supplied excerpt did not show the provider column, so this attribution is owner-reported.
-- [x] Four positive feedback summaries (three Very Good, one Good) were confirmed by the project owner and recorded as paraphrases, not verbatim quotations.
-- [x] AI-assisted work performed on 2026-12-05 is recorded in `docs/ai-log.md`.
+- [x] Five Cucumber scenarios (26 steps) and six Firestore Emulator security-rule integration tests are documented.
+- [x] Ten Playwright browser tests cover public navigation, registration/sign-in navigation, unauthenticated protected-route redirects, and mobile landing-page visibility. They do not prove authenticated CRUD in production.
+- [x] An 80% coverage threshold is enforced for `src/utils/calculations.ts`; the recorded V8 report is module-scoped, not whole-app coverage.
+- [x] User-testing procedure and blank evidence template are present.
+- [x] Fictional reviews are labelled demo-only and are not treated as real feedback.
+- [x] Four owner-confirmed positive feedback summaries are recorded as paraphrases, not verbatim quotations or proof of task completion.
+- [x] AI-assisted work log is present.
 
 ## Items that remain incomplete or require team evidence
 
 ### Real user testing
 
-- [x] Four owner-confirmed positive feedback summaries are recorded in `docs/user-feedback.md`.
-- [ ] Three real participants' completed task results (e.g. adding/editing an expense, setting a budget, viewing a report) are recorded with dates and anonymous participant codes.
-- [ ] Original feedback notes/messages, with personal information removed, are retained as supporting evidence where permitted.
-- [ ] The backlog has been reviewed and reprioritized based on actual feedback.
+- [ ] At least three real participants complete the agreed tasks.
+- [ ] Record each participant's actual task outcomes with anonymous codes P01, P02, and P03.
+- [ ] Record genuine observations, blockers, and feedback; retain anonymized supporting evidence where permitted.
+- [ ] Review findings with the Product Owner and update the backlog based on evidence.
 
-**Evidence limitation:** Firebase Authentication registration records establish account creation/sign-in activity, not end-to-end task completion. The four feedback summaries are owner-confirmed paraphrases; they are not verbatim quotes or proof of specific tasks performed.
+**Evidence limitation:** Firebase Authentication account records establish account activity, not successful end-to-end task completion. Feedback paraphrases do not prove that specific workflows were tested.
 
 ### Scrum process and Jira
 
-Jira board 3 (SW) was checked directly on 2026-12-05. It contains 24 issues: 5 Epics, 15 Stories, and 4 Tasks. All 24 inspected issues are currently `To Do` and unassigned. The board data shows Sprint 0 (15–21 Nov), Sprint 1 (22–28 Nov), and Sprint 2 (29 Nov–5 Dec) still marked `Future` even though their scheduled end dates have passed. Sprint 3 is scheduled for 6–12 Dec and Sprint 4 for 13–19 Dec; both are currently marked `Future`. Do not change issue statuses or assignees until the team verifies the actual work and ownership. SW-5 specifically describes email/password registration and sign-in, but the current login UI exposes Google sign-in only; its own Jira description says keep it To Do until that UI is implemented/tested or the team formally removes the scope. SW-6 is the Google sign-in story.
+Jira board 3 (SW) was inspected on 2026-12-06. The board has 24 issues (5 Epics, 15 Stories, and 4 Tasks). The inspected issue records are all `To Do` and unassigned. Jira lists all six sprints as `Future`, including Sprint 0–2 whose scheduled end dates have passed. Sprint 3 is scheduled for 6–12 Dec 2026; Sprint 4 is scheduled for 13–19 Dec 2026.
 
-- [ ] Team reviews every Jira issue and records the real status.
-- [ ] Team assigns actual owners; no ownership is inferred from job titles or commits.
-- [ ] Sprint 0–2 states and dates are reconciled with what actually happened.
-- [ ] Sprint 3 PO/SM rotation is agreed and recorded in `docs/project/team-roles.md`.
-- [ ] TA approval and team membership/account verification for SW-20 are recorded.
-- [ ] Project vision review for SW-21 is confirmed.
-- [ ] Backlog review and estimates for SW-22 are confirmed with the team.
-- [ ] Sprint 0 Definition of Done and repository setup task SW-23 are accepted by the team.
+The Sprint 3 sprint-data query returned four stories (SW-15 to SW-18), all To Do and unassigned, with 13 estimated points and 0% completion at the 2026-12-06 snapshot. Sprint 4 contains two stories (SW-6 and SW-19), both To Do and unassigned, with six estimated points. These are Jira configuration snapshots, not verified delivery outcomes.
 
-Do not bulk-transition Jira issues to Done based only on the presence of application features or documentation.
+- [ ] Reconcile actual work and statuses for all 24 Jira issues.
+- [ ] Assign actual owners after the team confirms ownership.
+- [ ] Reconcile Sprint 0–2 dates/states with what actually happened.
+- [ ] Confirm Sprint 3 Product Owner and Scrum Master rotation and record the new role holders in `docs/project/team-roles.md`.
+- [ ] Verify TA approval and team membership/account evidence for SW-20.
+- [ ] Confirm team review of project vision (SW-21), backlog estimates/priorities (SW-22), and Definition of Done/repository setup (SW-23).
+- [ ] Review SW-5: the issue's acceptance criteria describe email/password UI, while the current login page exposes Google sign-in only. Keep it To Do unless that scope is implemented/tested or formally changed by the team.
+
+Do not bulk-transition issues to Done or assign owners based only on code presence, documentation, or assumed role responsibility.
 
 ### Sprint evidence
 
-- [ ] Actual Sprint Review outcomes are recorded.
-- [ ] Sprint 4 retrospective is completed with attendees, Start/Stop/Continue, owners, and due dates.
-- [ ] Velocity and burndown are populated from actual Jira sprint reports, not estimates or invented points.
-- [ ] Sprint role rotation and story ownership are confirmed by the team.
+- [ ] Complete Sprint 3 Review minutes with the actual demonstration, accepted/rejected stories, stakeholder feedback, and evidence.
+- [x] Sprint 4 retrospective meeting occurrence was confirmed by the project owner on 2026-12-06.
+- [ ] Complete Sprint 4 retrospective minutes: date, facilitator, attendees, actual Start/Stop/Continue notes, lessons, and agreed action owners/due dates were not supplied.
+- [ ] Resolve the date discrepancy: Jira schedules Sprint 4 for 13–19 Dec 2026, but the project owner reports that its retrospective meeting has already taken place as of 6 Dec. Confirm whether it was held early or whether the sprint label/schedule is incorrect.
+- [ ] Populate velocity and burndown only after Jira sprint history and daily progress are reconciled. See `docs/project/velocity-burndown.md`.
+- [ ] Confirm Sprint 3 role rotation and actual story ownership.
 
-### Testing depth
+### Testing depth and production verification
 
-Current automated checks are not full UI or backend integration coverage.
-
-- [x] Add an executable Cucumber/Gherkin runner and step definitions for the five existing feature scenarios (26 passing steps). These are domain-level checks, not browser automation.
-- [x] Configure Firebase Emulator and run six actual Firestore rules integration tests. Static source-contract checks remain as separate tests.
-- [x] Add and run browser/UI end-to-end tests for public navigation, unauthenticated route guards, and mobile landing-page visibility (10 tests passed in CI).
+- [x] CI includes Vitest, Cucumber, Firestore Emulator rules tests, Playwright public-route tests, TypeScript checking, and production build.
 - [ ] Extend browser tests to authenticated expense/budget CRUD using a dedicated safe test account.
-- [x] Add a project-specific discussion guide covering story evidence, DoD, estimation, retrospective, user feedback, CI, Gherkin, deployment/rollback, and AI verification.
-- [x] Add a Sprint 3 execution plan with participant testing and role-rotation evidence requirements.
-- [x] Add a production release and rollback runbook. This documents a procedure; it does not claim a rollback was executed.
-- [x] Add V8 coverage reporting and enforce an 80% threshold for statements, branches, functions, and lines in `src/utils/calculations.ts`. Coverage is intentionally not represented as whole-app coverage.
+- [ ] Run and record authenticated production Google sign-in and user-isolated create/read/update/delete flows.
+- [ ] Run and record production manual smoke tests with fictional test data only.
+- [x] Production release and rollback runbook exists; it documents a procedure and does not claim a rollback was executed.
+- [ ] Execute a rollback demonstration only if required by the rubric and record the actual deployment IDs and smoke-test outcome.
 
 ### Release
 
-- [ ] Complete participant task testing (three participants with task outcomes) and team review requirements.
-- [ ] Resolve the Jira and sprint evidence above.
-- [ ] Run final manual smoke tests against the production deployment and verify key authenticated workflows.
-- [ ] Obtain team approval before creating the `v1.0` tag/release.
-- [ ] Perform and record a production smoke test using a dedicated test account.
+- [ ] Complete real participant task testing and team review requirements.
+- [ ] Resolve Jira and sprint evidence above.
+- [ ] Run final production smoke tests for authenticated workflows.
+- [ ] Obtain explicit team approval before creating the `v1.0` tag/release.
+- [ ] Perform and record production smoke test using a dedicated test account.
 
 ## Evidence links
 
 - Repository: https://github.com/abdullah1xcd/StudentWallet
 - Production application: https://student-wallet-seven.vercel.app/
-- Latest feedback documentation CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47567148208
-- Merged Week 5 PR: https://github.com/abdullah1xcd/StudentWallet/pull/2
-- Merged Firestore Emulator tests PR: https://github.com/abdullah1xcd/StudentWallet/pull/3
-- Latest CI (all checks passed): https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
+- Latest documented CI: https://github.com/abdullah1xcd/StudentWallet/actions/runs/47570204637
 - Discussion preparation: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/discussion/dr-cherry-discussion-guide.md
 - Sprint 3 execution plan: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/sprint-3-execution-plan.md
 - Release and rollback runbook: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/release-and-rollback-runbook.md
-- Playwright browser tests: https://github.com/abdullah1xcd/StudentWallet/blob/main/e2e/public-routes.pw.mjs
-- Executable Cucumber steps: https://github.com/abdullah1xcd/StudentWallet/tree/main/features/step-definitions
-- Closed superseded auth PR: https://github.com/abdullah1xcd/StudentWallet/pull/1
+- Real user-testing record: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/testing/real-user-testing-record.md
+- Sprint 3 review template: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/sprint-reviews/sprint-3-review.md
+- Sprint 4 retrospective: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/retrospectives/sprint-4.md
+- Velocity and burndown snapshot: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/project/velocity-burndown.md
 - User feedback and Firebase registration evidence: https://github.com/abdullah1xcd/StudentWallet/blob/main/docs/user-feedback.md
 
 ## Important
 
-A green CI run and successful deployment establish technical build/deploy status only. They do not prove that every backlog story is accepted, that participants completed specified workflows, or that Scrum ceremonies and role rotation took place.
-
-
-## Newly added preparation templates (2026-12-06)
-
-- Real participant testing record: [docs/testing/real-user-testing-record.md](../testing/real-user-testing-record.md). This is blank until at least three real participants complete tasks.
-- Sprint 3 review record: [docs/sprint-reviews/sprint-3-review.md](../sprint-reviews/sprint-3-review.md). This is a preparation template, not evidence of a review meeting.
-- Retrospective facilitation guide: [docs/retrospectives/sprint-4-facilitation-guide.md](../retrospectives/sprint-4-facilitation-guide.md). This is a meeting guide, not a completed retrospective.
+A green CI run and successful deployment establish technical build/deploy status only. They do not prove that every backlog story is accepted, that participants completed specified workflows, or that Scrum ceremonies and role rotation took place. The retrospective meeting occurrence is owner-confirmed, but its minutes are incomplete until the team supplies the missing details.

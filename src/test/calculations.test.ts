@@ -85,13 +85,12 @@ describe('financial calculations', () => {
     expect(calculateBudgetUsagePercentage(1001, 3000)).toBe(33.4);
   });
 
-  it('classifies budget usage at the warning and exceeded boundaries', () => {
-    expect(getBudgetStatus(2398, 3000).level).toBe('normal');
+  it('classifies budget usage at exact warning and exceeded boundaries', () => {
+    expect(getBudgetStatus(2399.5, 3000).level).toBe('normal');
     expect(getBudgetStatus(2400, 3000).level).toBe('warning');
-    expect(getBudgetStatus(3000, 3000).level).toBe('warning');
-    // 3001 / 3000 rounds to 100.0%, so the current rounded-threshold logic remains Warning.
-    expect(getBudgetStatus(3001, 3000).level).toBe('warning');
-    expect(getBudgetStatus(3002, 3000).level).toBe('exceeded');
+    expect(getBudgetStatus(2999.5, 3000).level).toBe('warning');
+    expect(getBudgetStatus(3000, 3000).level).toBe('exceeded');
+    expect(getBudgetStatus(3001, 3000).level).toBe('exceeded');
   });
 
   it('builds dashboard metrics from all transactions and the selected month', () => {

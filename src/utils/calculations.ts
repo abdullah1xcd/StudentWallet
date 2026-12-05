@@ -1,4 +1,4 @@
-import { Transaction, DashboardMetrics } from '../types';
+import type { Transaction, DashboardMetrics } from '../types/index.ts';
 
 export function calculateTotalBalance(transactions: Transaction[]): number {
   return transactions.reduce((acc, tx) => {

@@ -68,6 +68,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setProfile(null);
         if (isMounted) setLoading(false);
       }
+    }, error => {
+      console.error('Authentication state listener failed:', error);
+      if (isMounted) {
+        setCurrentUser(null);
+        setProfile(null);
+        setLoading(false);
+      }
     });
 
     return () => {

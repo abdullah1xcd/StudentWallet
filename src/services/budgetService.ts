@@ -48,6 +48,10 @@ export async function setMonthlyBudget(
   month: number,
   amount: number
 ): Promise<Budget> {
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error('Budget amount must be a positive number.');
+  }
+  const normalizedAmount = Math.round((amount + Number.EPSILON) * 100) / 100;
   const budgetId = getBudgetId(year, month);
   const path = `users/${userId}/budgets/${budgetId}`;
   const docRef = doc(db, 'users', userId, 'budgets', budgetId);
@@ -56,12 +60,12 @@ export async function setMonthlyBudget(
     const existingSnap = await getDoc(docRef);
     if (existingSnap.exists()) {
       await updateDoc(docRef, {
-        amount: Number(amount),
+        amount: normalizedAmount,
         updatedAt: new Date().toISOString(),
       });
       return {
         id: budgetId,
-        amount: Number(amount),
+        amount: normalizedAmount,
         month,
         year,
         createdAt: existingSnap.data().createdAt,

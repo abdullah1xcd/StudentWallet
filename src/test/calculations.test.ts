@@ -89,6 +89,8 @@ describe('financial calculations', () => {
     expect(getBudgetStatus(2398, 3000).level).toBe('normal');
     expect(getBudgetStatus(2400, 3000).level).toBe('warning');
     expect(getBudgetStatus(3000, 3000).level).toBe('warning');
+    // 3001 / 3000 rounds to 100.0%, so the current rounded-threshold logic remains Warning.
+    expect(getBudgetStatus(3001, 3000).level).toBe('warning');
     expect(getBudgetStatus(3002, 3000).level).toBe('exceeded');
   });
 

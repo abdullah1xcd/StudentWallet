@@ -28,6 +28,15 @@ jobs:
       - name: Install temporary Firestore test tooling
         run: bun add --no-save @firebase/rules-unit-testing firebase-tools @vitest/coverage-v8@5.1.0 @cucumber/cucumber
 
+      - name: Install temporary browser test tooling
+        run: bun add --no-save @playwright/test
+
+      - name: Install Chromium for browser tests
+        run: bunx playwright install --with-deps chromium
+
+      - name: Run browser end-to-end tests
+        run: bun run test:e2e
+
       - name: Run unit tests
         run: bun run test
 
